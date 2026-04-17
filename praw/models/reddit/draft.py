@@ -126,7 +126,7 @@ class Draft(RedditBase):
             draft.delete()
 
         """
-        self._reddit.delete(API_PATH["draft"], params={"draft_id": self.id})
+        pass
 
     def submit(
         self,
@@ -192,29 +192,7 @@ class Draft(RedditBase):
             - :meth:`~.Subreddit.submit_video` to submit videos and videogifs
 
         """
-        submit_kwargs["draft_id"] = self.id
-        if not (self.subreddit or subreddit):
-            msg = "'subreddit' must be set on the Draft instance or passed as a keyword argument."
-            raise ValueError(msg)
-        for key, attribute in [
-            ("flair_id", flair_id),
-            ("flair_text", flair_text),
-            ("nsfw", nsfw),
-            ("selftext", selftext),
-            ("spoiler", spoiler),
-            ("title", title),
-            ("url", url),
-        ]:
-            value = attribute or getattr(self, key, None)
-            if value is not None:
-                submit_kwargs[key] = value
-        if isinstance(subreddit, str):
-            subreddit_ = self._reddit.subreddit(subreddit)
-        elif isinstance(subreddit, (Subreddit, UserSubreddit)):
-            subreddit_ = subreddit
-        else:
-            subreddit_ = self.subreddit
-        return subreddit_.submit(**submit_kwargs)
+        pass
 
     def update(
         self,

@@ -62,7 +62,7 @@ class UserSubreddit(Subreddit):
             reddit.user.me().subreddit.mod.update(title="New display name")
 
         """
-        return UserSubredditModeration(self)
+        pass
 
     def __init__(self, reddit: praw.Reddit, *args: Any, **kwargs: Any) -> None:
         """Initialize an :class:`.UserSubreddit` instance.

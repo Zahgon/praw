@@ -259,7 +259,7 @@ class SubredditWidgets(PRAWBase):
     @cachedproperty
     def id_card(self) -> models.IDCard:
         """Get this :class:`.Subreddit`'s :class:`.IDCard` widget."""
-        return self.items[self.layout["idCardWidget"]]
+        pass
 
     @cachedproperty
     def items(self) -> dict[str, models.Widget]:
@@ -281,22 +281,22 @@ class SubredditWidgets(PRAWBase):
             re-sync, call :meth:`.refresh`.
 
         """
-        return SubredditWidgetsModeration(self.subreddit, self._reddit)
+        pass
 
     @cachedproperty
     def moderators_widget(self) -> models.ModeratorsWidget:
         """Get this :class:`.Subreddit`'s :class:`.ModeratorsWidget`."""
-        return self.items[self.layout["moderatorWidget"]]
+        pass
 
     @cachedproperty
     def sidebar(self) -> list[models.Widget]:
         r"""Get a list of :class:`.Widget`\ s that make up the sidebar."""
-        return [self.items[widget_name] for widget_name in self.layout["sidebar"]["order"]]
+        pass
 
     @cachedproperty
     def topbar(self) -> list[models.Menu]:
         r"""Get a list of :class:`.Widget`\ s that make up the top bar."""
-        return [self.items[widget_name] for widget_name in self.layout["topbar"]["order"]]
+        pass
 
     def __getattr__(self, attr: str) -> Any:
         """Return the value of ``attr``."""
@@ -359,7 +359,7 @@ class SubredditWidgets(PRAWBase):
             widgets.refresh()
 
         """
-        self._fetch()
+        pass
 
 
 class Widget(PRAWBase):
@@ -376,7 +376,7 @@ class Widget(PRAWBase):
             To remedy this, call :meth:`~.SubredditWidgets.refresh`.
 
         """
-        return WidgetModeration(self, self.subreddit, self._reddit)
+        pass
 
     def __eq__(self, other: object) -> bool:
         """Check equality against another object."""
@@ -401,11 +401,7 @@ class WidgetEncoder(JSONEncoder):
 
     def default(self, o: Any) -> Any:
         """Serialize ``PRAWBase`` objects."""
-        if isinstance(o, self._subreddit_class):
-            return str(o)
-        if isinstance(o, PRAWBase):
-            return {key: val for key, val in vars(o).items() if not key.startswith("_")}
-        return JSONEncoder.default(self, o)
+        pass
 
 
 class ButtonWidget(Widget, BaseList):
@@ -1141,8 +1137,7 @@ class WidgetModeration:
             widget.mod.delete()
 
         """
-        path = API_PATH["widget_modify"].format(widget_id=self.widget.id, subreddit=self._subreddit)
-        self._reddit.delete(path)
+        pass
 
     def update(self, **kwargs: Any) -> Widget:
         """Update the widget. Returns the updated widget.
@@ -1202,10 +1197,7 @@ class SubredditWidgetsModeration:
         self._reddit = reddit
 
     def _create_widget(self, payload: dict[str, Any]) -> WidgetType:
-        path = API_PATH["widget_create"].format(subreddit=self._subreddit)
-        widget = self._reddit.post(path, data={"json": dumps(payload, cls=WidgetEncoder)})
-        widget.subreddit = self._subreddit
-        return widget
+        pass
 
     def add_button_widget(
         self,
@@ -1336,15 +1328,7 @@ class SubredditWidgetsModeration:
             )
 
         """
-        button_widget = {
-            "buttons": buttons,
-            "description": description,
-            "kind": "button",
-            "shortName": short_name,
-            "styles": styles,
-        }
-        button_widget.update(other_settings)
-        return self._create_widget(button_widget)
+        pass
 
     def add_calendar(
         self,
@@ -1407,16 +1391,7 @@ class SubredditWidgetsModeration:
             )
 
         """
-        calendar = {
-            "shortName": short_name,
-            "googleCalendarId": google_calendar_id,
-            "requiresSync": requires_sync,
-            "configuration": configuration,
-            "styles": styles,
-            "kind": "calendar",
-        }
-        calendar.update(other_settings)
-        return self._create_widget(calendar)
+        pass
 
     def add_community_list(
         self,
@@ -1451,15 +1426,7 @@ class SubredditWidgetsModeration:
             )
 
         """
-        community_list = {
-            "data": data,
-            "kind": "community-list",
-            "shortName": short_name,
-            "styles": styles,
-            "description": description,
-        }
-        community_list.update(other_settings)
-        return self._create_widget(community_list)
+        pass
 
     def add_custom_widget(
         self,
@@ -1539,17 +1506,7 @@ class SubredditWidgetsModeration:
             )
 
         """
-        custom_widget = {
-            "css": css,
-            "height": height,
-            "imageData": image_data,
-            "kind": "custom",
-            "shortName": short_name,
-            "styles": styles,
-            "text": text,
-        }
-        custom_widget.update(other_settings)
-        return self._create_widget(custom_widget)
+        pass
 
     def add_image_widget(
         self,
@@ -1614,14 +1571,7 @@ class SubredditWidgetsModeration:
             )
 
         """
-        image_widget = {
-            "data": data,
-            "kind": "image",
-            "shortName": short_name,
-            "styles": styles,
-        }
-        image_widget.update(other_settings)
-        return self._create_widget(image_widget)
+        pass
 
     def add_menu(
         self,
@@ -1681,9 +1631,7 @@ class SubredditWidgetsModeration:
             new_widget = widget_moderation.add_menu(data=menu_contents)
 
         """
-        menu = {"data": data, "kind": "menu"}
-        menu.update(other_settings)
-        return self._create_widget(menu)
+        pass
 
     def add_post_flair_widget(
         self,
@@ -1724,15 +1672,7 @@ class SubredditWidgetsModeration:
             )
 
         """
-        post_flair = {
-            "kind": "post-flair",
-            "display": display,
-            "shortName": short_name,
-            "order": order,
-            "styles": styles,
-        }
-        post_flair.update(other_settings)
-        return self._create_widget(post_flair)
+        pass
 
     def add_text_area(
         self,
@@ -1763,14 +1703,7 @@ class SubredditWidgetsModeration:
             )
 
         """
-        text_area = {
-            "shortName": short_name,
-            "text": text,
-            "styles": styles,
-            "kind": "textarea",
-        }
-        text_area.update(other_settings)
-        return self._create_widget(text_area)
+        pass
 
     def reorder(self, new_order: list[Widget | str], *, section: str = "sidebar") -> None:
         """Reorder the widgets.
@@ -1790,9 +1723,7 @@ class SubredditWidgetsModeration:
             widgets.mod.reorder(order)
 
         """
-        order = [thing.id if isinstance(thing, Widget) else str(thing) for thing in new_order]
-        path = API_PATH["widget_order"].format(subreddit=self._subreddit, section=section)
-        self._reddit.patch(path, data={"json": dumps(order), "section": section})
+        pass
 
     def upload_image(self, file_path: str) -> str:
         """Upload an image to Reddit and get the URL.
@@ -1818,22 +1749,4 @@ class SubredditWidgetsModeration:
             )
 
         """
-        file = Path(file_path)
-        img_data = {
-            "filepath": file.name,
-            "mimetype": "image/jpeg",
-        }
-        if file_path.lower().endswith(".png"):
-            img_data["mimetype"] = "image/png"
-
-        url = API_PATH["widget_lease"].format(subreddit=self._subreddit)
-        # until we learn otherwise, assume this request always succeeds
-        upload_lease = self._reddit.post(url, data=img_data)["s3UploadLease"]
-        upload_data = {item["name"]: item["value"] for item in upload_lease["fields"]}
-        upload_url = f"https:{upload_lease['action']}"
-
-        with file.open("rb") as image:
-            response = self._reddit._core._requestor._http.post(upload_url, data=upload_data, files={"file": image})
-        response.raise_for_status()
-
-        return f"{upload_url}/{upload_data['key']}"
+        pass

@@ -68,9 +68,4 @@ class ModNote(PRAWBase):
                 note.delete()
 
         """
-        params = {
-            "user": str(self.user),
-            "subreddit": str(self.subreddit),
-            "note_id": self.id,
-        }
-        self._reddit.delete(API_PATH["mod_notes"], params=params)
+        pass

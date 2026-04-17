@@ -169,7 +169,7 @@ class ModmailConversation(RedditBase):
             reddit.subreddit("test").modmail("2gmz").archive()
 
         """
-        self._reddit.post(API_PATH["modmail_archive"].format(id=self.id))
+        pass
 
     def highlight(self) -> None:
         """Highlight the conversation.
@@ -181,7 +181,7 @@ class ModmailConversation(RedditBase):
             reddit.subreddit("test").modmail("2gmz").highlight()
 
         """
-        self._reddit.post(API_PATH["modmail_highlight"].format(id=self.id))
+        pass
 
     def read(self, *, other_conversations: list[ModmailConversation] | None = None) -> None:
         """Mark the conversation(s) as read.
@@ -227,21 +227,7 @@ class ModmailConversation(RedditBase):
             conversation.reply(body="Message body", internal=True)
 
         """
-        data = {
-            "body": body,
-            "isAuthorHidden": author_hidden,
-            "isInternal": internal,
-        }
-        response = self._reddit.post(API_PATH["modmail_conversation"].format(id=self.id), data=data)
-        if isinstance(response, dict):
-            # Reddit recently changed the response format, so we need to handle both in case they change it back
-            message_id = response["conversation"]["objIds"][-1]["id"]
-            message_data = response["messages"][message_id]
-            return self._reddit._objector.objectify(data=message_data)
-        for message in response.messages:
-            if message.id == response.obj_ids[-1]["id"]:
-                break
-        return message
+        pass
 
     def unarchive(self) -> None:
         """Unarchive the conversation.
@@ -253,7 +239,7 @@ class ModmailConversation(RedditBase):
             reddit.subreddit("test").modmail("2gmz").unarchive()
 
         """
-        self._reddit.post(API_PATH["modmail_unarchive"].format(id=self.id))
+        pass
 
     def unhighlight(self) -> None:
         """Un-highlight the conversation.
@@ -265,7 +251,7 @@ class ModmailConversation(RedditBase):
             reddit.subreddit("test").modmail("2gmz").unhighlight()
 
         """
-        self._reddit.delete(API_PATH["modmail_highlight"].format(id=self.id))
+        pass
 
     def unmute(self) -> None:
         """Unmute the non-mod user associated with the conversation.
@@ -277,7 +263,7 @@ class ModmailConversation(RedditBase):
             reddit.subreddit("test").modmail("2gmz").unmute()
 
         """
-        self._reddit.request(method="POST", path=API_PATH["modmail_unmute"].format(id=self.id))
+        pass
 
     def unread(self, *, other_conversations: list[ModmailConversation] | None = None) -> None:
         """Mark the conversation(s) as unread.
@@ -295,8 +281,7 @@ class ModmailConversation(RedditBase):
             conversation.unread(other_conversations=conversation.user.recent_convos)
 
         """
-        data = {"conversationIds": self._build_conversation_list(other_conversations)}
-        self._reddit.post(API_PATH["modmail_unread"], data=data)
+        pass
 
     def mute(self, *, num_days: int = DEFAULT_NUMBER_OF_MUTE_DAYS) -> None:
         """Mute the non-mod user associated with the conversation.
@@ -317,12 +302,7 @@ class ModmailConversation(RedditBase):
             reddit.subreddit("test").modmail("2gmz").mute(num_days=7)
 
         """
-        params = {"num_hours": num_days * 24} if num_days != self.DEFAULT_NUMBER_OF_MUTE_DAYS else {}
-        self._reddit.request(
-            method="POST",
-            params=params,
-            path=API_PATH["modmail_mute"].format(id=self.id),
-        )
+        pass
 
 
 class ModmailAction(ModmailObject):

@@ -25,11 +25,7 @@ class Auth(PRAWBase):
         requests.
 
         """
-        data = self._reddit._core._rate_limiter
-        return {
-            "remaining": data.remaining,
-            "used": data.used,
-        }
+        pass
 
     def authorize(self, code: str) -> str | None:
         """Complete the web authorization flow and return the refresh token.
@@ -41,12 +37,7 @@ class Auth(PRAWBase):
         The session's active authorization will be updated upon success.
 
         """
-        authenticator = self._reddit._read_only_core._authorizer._authenticator
-        authorizer = Authorizer(authenticator)
-        authorizer.authorize(code)
-        authorized_session = session(authorizer=authorizer, window_size=self._reddit.config.window_size)
-        self._reddit._core = self._reddit._authorized_core = authorized_session
-        return authorizer.refresh_token
+        pass
 
     def implicit(self, *, access_token: str, expires_in: int, scope: str) -> None:
         """Set the active authorization to be an implicit authorization.
@@ -64,14 +55,7 @@ class Auth(PRAWBase):
             non-installed application type.
 
         """
-        authenticator = self._reddit._read_only_core._authorizer._authenticator
-        if not isinstance(authenticator, UntrustedAuthenticator):
-            raise InvalidImplicitAuth
-        implicit_session = session(
-            authorizer=ImplicitAuthorizer(authenticator, access_token, expires_in, scope),
-            window_size=self._reddit.config.window_size,
-        )
-        self._reddit._core = self._reddit._authorized_core = implicit_session
+        pass
 
     def scopes(self) -> set[str]:
         """Return a set of scopes included in the current authorization.
@@ -79,10 +63,7 @@ class Auth(PRAWBase):
         For read-only authorizations this should return ``{"*"}``.
 
         """
-        authorizer = self._reddit._core._authorizer
-        if not authorizer.is_valid():
-            authorizer.refresh()
-        return authorizer.scopes
+        pass
 
     def url(
         self,
@@ -109,17 +90,4 @@ class Auth(PRAWBase):
             whom the URL was generated for.
 
         """
-        authenticator = self._reddit._read_only_core._authorizer._authenticator
-        if authenticator.redirect_uri is self._reddit.config.CONFIG_NOT_SET:
-            msg = "redirect_uri must be provided"
-            raise MissingRequiredAttributeException(msg)
-        if isinstance(authenticator, UntrustedAuthenticator):
-            return authenticator.authorize_url(
-                "temporary" if implicit else duration,
-                scopes,
-                state,
-                implicit=implicit,
-            )
-        if implicit:
-            raise InvalidImplicitAuth
-        return authenticator.authorize_url(duration, scopes, state)
+        pass

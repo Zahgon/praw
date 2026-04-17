@@ -38,16 +38,7 @@ class ThingModerationMixin(ModNoteMixin):
         If ``reason_id`` is not specified, ``mod_note`` cannot be blank.
 
         """
-        if not reason_id and not mod_note:
-            msg = "mod_note cannot be blank if reason_id is not specified"
-            raise ValueError(msg)
-        # Only the first element of the item_id list is used.
-        data = {
-            "item_ids": [self.thing.fullname],
-            "mod_note": mod_note,
-            "reason_id": reason_id,
-        }
-        self.thing._reddit.post(API_PATH["removal_reasons"], data={"json": dumps(data)})
+        pass
 
     def approve(self) -> None:
         """Approve a :class:`.Comment` or :class:`.Submission`.
@@ -68,7 +59,7 @@ class ThingModerationMixin(ModNoteMixin):
             submission.mod.approve()
 
         """
-        self.thing._reddit.post(API_PATH["approve"], data={"id": self.thing.fullname})
+        pass
 
     def distinguish(self, *, how: str = "yes", sticky: bool = False) -> None:
         """Distinguish a :class:`.Comment` or :class:`.Submission`.
@@ -97,10 +88,7 @@ class ThingModerationMixin(ModNoteMixin):
             :meth:`.undistinguish`
 
         """
-        data = {"how": how, "id": self.thing.fullname}
-        if sticky and getattr(self.thing, "is_root", False):
-            data["sticky"] = True
-        self.thing._reddit.post(API_PATH["distinguish"], data=data)
+        pass
 
     def ignore_reports(self) -> None:
         """Ignore future reports on a :class:`.Comment` or :class:`.Submission`.
@@ -126,7 +114,7 @@ class ThingModerationMixin(ModNoteMixin):
             :meth:`.unignore_reports`
 
         """
-        self.thing._reddit.post(API_PATH["ignore_reports"], data={"id": self.thing.fullname})
+        pass
 
     def lock(self) -> None:
         """Lock a :class:`.Comment` or :class:`.Submission`.
@@ -147,7 +135,7 @@ class ThingModerationMixin(ModNoteMixin):
             :meth:`.unlock`
 
         """
-        self.thing._reddit.post(API_PATH["lock"], data={"id": self.thing.fullname})
+        pass
 
     def remove(self, *, mod_note: str = "", spam: bool = False, reason_id: str | None = None) -> None:
         """Remove a :class:`.Comment` or :class:`.Submission`.
@@ -176,10 +164,7 @@ class ThingModerationMixin(ModNoteMixin):
             submission.mod.remove(reason_id=reason.id)
 
         """
-        data = {"id": self.thing.fullname, "spam": bool(spam)}
-        self.thing._reddit.post(API_PATH["remove"], data=data)
-        if any([reason_id, mod_note]):
-            self._add_removal_reason(mod_note=mod_note, reason_id=reason_id)
+        pass
 
     def send_removal_message(
         self,
@@ -213,22 +198,7 @@ class ThingModerationMixin(ModNoteMixin):
             ``"public_as_subreddit"``.
 
         """
-        # The API endpoint used to send removal messages is different for posts and
-        # comments, so the derived classes specify which one.
-        if self.REMOVAL_MESSAGE_API is None:
-            msg = "ThingModerationMixin must be extended."
-            raise NotImplementedError(msg)
-        url = API_PATH[self.REMOVAL_MESSAGE_API]
-
-        # Only the first element of the item_id list is used.
-        data = {
-            "item_id": [self.thing.fullname],
-            "message": message,
-            "title": title,
-            "type": type,
-        }
-
-        return self.thing._reddit.post(url, data={"json": dumps(data)}) or None
+        pass
 
     def undistinguish(self) -> None:
         """Remove mod, admin, or special distinguishing from an object.
@@ -251,7 +221,7 @@ class ThingModerationMixin(ModNoteMixin):
             :meth:`.distinguish`
 
         """
-        self.distinguish(how="no")
+        pass
 
     def unignore_reports(self) -> None:
         """Resume receiving future reports on a :class:`.Comment` or :class:`.Submission`.
@@ -275,7 +245,7 @@ class ThingModerationMixin(ModNoteMixin):
             :meth:`.ignore_reports`
 
         """
-        self.thing._reddit.post(API_PATH["unignore_reports"], data={"id": self.thing.fullname})
+        pass
 
     def unlock(self) -> None:
         """Unlock a :class:`.Comment` or :class:`.Submission`.
@@ -296,7 +266,7 @@ class ThingModerationMixin(ModNoteMixin):
             :meth:`.lock`
 
         """
-        self.thing._reddit.post(API_PATH["unlock"], data={"id": self.thing.fullname})
+        pass
 
 
 class UserContentMixin(

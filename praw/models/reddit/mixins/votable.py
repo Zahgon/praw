@@ -9,7 +9,7 @@ class VotableMixin:
     """Interface for :class:`.RedditBase` classes that can be voted on."""
 
     def _vote(self, direction: int) -> None:
-        self._reddit.post(API_PATH["vote"], data={"dir": str(direction), "id": self.fullname})
+        pass
 
     def clear_vote(self) -> None:
         """Clear the authenticated user's vote on the object.
@@ -33,7 +33,7 @@ class VotableMixin:
             comment.clear_vote()
 
         """
-        self._vote(direction=0)
+        pass
 
     def downvote(self) -> None:
         """Downvote the object.
@@ -61,7 +61,7 @@ class VotableMixin:
             :meth:`.upvote`
 
         """
-        self._vote(direction=-1)
+        pass
 
     def upvote(self) -> None:
         """Upvote the object.
@@ -89,4 +89,4 @@ class VotableMixin:
             :meth:`.downvote`
 
         """
-        self._vote(direction=1)
+        pass

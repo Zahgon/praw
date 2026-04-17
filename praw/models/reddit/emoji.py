@@ -78,8 +78,7 @@ class Emoji(RedditBase):
             reddit.subreddit("test").emoji["emoji"].delete()
 
         """
-        url = API_PATH["emoji_delete"].format(emoji_name=self.name, subreddit=self.subreddit)
-        self._reddit.delete(url)
+        pass
 
     def update(
         self,

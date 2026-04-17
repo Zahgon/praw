@@ -35,7 +35,7 @@ class Redditors(PRAWBase):
         :class:`.ListingGenerator`.
 
         """
-        return ListingGenerator(self._reddit, API_PATH["users_new"], **generator_kwargs)
+        pass
 
     def partial_redditors(self, ids: Iterable[str]) -> Iterator[PartialRedditor]:
         """Get user summary data by redditor IDs.
@@ -49,21 +49,7 @@ class Redditors(PRAWBase):
         Invalid IDs are ignored by the server.
 
         """
-        iterable = iter(ids)
-        while True:
-            chunk = list(islice(iterable, 100))
-            if not chunk:
-                break
-
-            params = {"ids": ",".join(chunk)}
-            try:
-                results = self._reddit.get(API_PATH["user_by_fullname"], params=params)
-            except prawcore.exceptions.NotFound:
-                # None of the given IDs matched any Redditor.
-                continue
-
-            for fullname, user_data in results.items():
-                yield PartialRedditor(fullname=fullname, **user_data)
+        pass
 
     def popular(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         """Return a :class:`.ListingGenerator` for popular :class:`.Redditors`.
@@ -74,7 +60,7 @@ class Redditors(PRAWBase):
         :class:`.ListingGenerator`.
 
         """
-        return ListingGenerator(self._reddit, API_PATH["users_popular"], **generator_kwargs)
+        pass
 
     def search(self, query: str, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         r"""Return a :class:`.ListingGenerator` of Redditors for ``query``.
@@ -101,4 +87,4 @@ class Redditors(PRAWBase):
         :returns: :class:`.Redditor` profiles, which are a type of :class:`.Subreddit`.
 
         """
-        return stream_generator(self.new, **stream_options)
+        pass

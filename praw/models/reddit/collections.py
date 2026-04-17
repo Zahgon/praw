@@ -47,17 +47,7 @@ class CollectionModeration(PRAWBase):
         :returns: The fullname of the post.
 
         """
-        if isinstance(post, Submission):
-            return post.fullname
-        if not isinstance(post, str):
-            msg = f"Cannot get fullname from object of type {type(post)}."
-            raise TypeError(msg)
-        if post.startswith(f"{self._reddit.config.kinds['submission']}_"):
-            return post
-        try:
-            return self._reddit.submission(url=post).fullname
-        except ClientException:
-            return self._reddit.submission(post).fullname
+        pass
 
     def add_post(self, submission: models.Submission) -> None:
         """Add a post to the collection.
@@ -77,12 +67,7 @@ class CollectionModeration(PRAWBase):
             :meth:`.remove_post`
 
         """
-        link_fullname = self._post_fullname(submission)
-
-        self._reddit.post(
-            API_PATH["collection_add_post"],
-            data={"collection_id": self.collection_id, "link_fullname": link_fullname},
-        )
+        pass
 
     def delete(self) -> None:
         """Delete this collection.
@@ -98,7 +83,7 @@ class CollectionModeration(PRAWBase):
             :meth:`~.SubredditCollectionsModeration.create`
 
         """
-        self._reddit.post(API_PATH["collection_delete"], data={"collection_id": self.collection_id})
+        pass
 
     def remove_post(self, submission: models.Submission) -> None:
         """Remove a post from the collection.
@@ -118,12 +103,7 @@ class CollectionModeration(PRAWBase):
             :meth:`.add_post`
 
         """
-        link_fullname = self._post_fullname(submission)
-
-        self._reddit.post(
-            API_PATH["collection_remove_post"],
-            data={"collection_id": self.collection_id, "link_fullname": link_fullname},
-        )
+        pass
 
     def reorder(self, links: list[str | models.Submission]) -> None:
         r"""Reorder posts in the collection.
@@ -141,11 +121,7 @@ class CollectionModeration(PRAWBase):
             collection.mod.reorder(new_order)
 
         """
-        link_ids = ",".join(self._post_fullname(post) for post in links)
-        self._reddit.post(
-            API_PATH["collection_reorder"],
-            data={"collection_id": self.collection_id, "link_ids": link_ids},
-        )
+        pass
 
     def update_description(self, description: str) -> None:
         """Update the collection's description.
@@ -164,10 +140,7 @@ class CollectionModeration(PRAWBase):
             :meth:`.update_title`
 
         """
-        self._reddit.post(
-            API_PATH["collection_desc"],
-            data={"collection_id": self.collection_id, "description": description},
-        )
+        pass
 
     def update_display_layout(self, display_layout: str) -> None:
         """Update the collection's display layout.
@@ -186,13 +159,7 @@ class CollectionModeration(PRAWBase):
             collection.mod.update_display_layout("GALLERY")
 
         """
-        self._reddit.post(
-            API_PATH["collection_layout"],
-            data={
-                "collection_id": self.collection_id,
-                "display_layout": display_layout,
-            },
-        )
+        pass
 
     def update_title(self, title: str) -> None:
         """Update the collection's title.
@@ -211,10 +178,7 @@ class CollectionModeration(PRAWBase):
             :meth:`.update_description`
 
         """
-        self._reddit.post(
-            API_PATH["collection_title"],
-            data={"collection_id": self.collection_id, "title": title},
-        )
+        pass
 
 
 class SubredditCollectionsModeration(PRAWBase):
@@ -276,17 +240,7 @@ class SubredditCollectionsModeration(PRAWBase):
             :meth:`~.CollectionModeration.delete`
 
         """
-        data = {
-            "sr_fullname": self.subreddit_fullname,
-            "title": title,
-            "description": description,
-        }
-        if display_layout:
-            data["display_layout"] = display_layout
-        return self._reddit.post(
-            API_PATH["collection_create"],
-            data=data,
-        )
+        pass
 
 
 class SubredditCollections(PRAWBase):
@@ -312,7 +266,7 @@ class SubredditCollections(PRAWBase):
             new_collection = my_sub.collections.mod.create(title="Title", description="desc")
 
         """
-        return SubredditCollectionsModeration(self._reddit, self.subreddit.fullname)
+        pass
 
     def __call__(
         self,
@@ -436,7 +390,7 @@ class Collection(RedditBase):
             collection.mod.update_title("My new title!")
 
         """
-        return CollectionModeration(self._reddit, self.collection_id)
+        pass
 
     @cachedproperty
     def subreddit(self) -> models.Subreddit:
@@ -551,10 +505,7 @@ class Collection(RedditBase):
             :meth:`.unfollow`
 
         """
-        self._reddit.post(
-            API_PATH["collection_follow"],
-            data={"collection_id": self.collection_id, "follow": True},
-        )
+        pass
 
     def unfollow(self) -> None:
         """Unfollow this :class:`.Collection`.
@@ -570,10 +521,7 @@ class Collection(RedditBase):
             :meth:`.follow`
 
         """
-        self._reddit.post(
-            API_PATH["collection_follow"],
-            data={"collection_id": self.collection_id, "follow": False},
-        )
+        pass
 
 
 Subreddit._subreddit_collections_class = SubredditCollections

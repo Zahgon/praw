@@ -61,8 +61,7 @@ class SubmissionFlair:
             choices = submission.flair.choices()
 
         """
-        url = API_PATH["flairselector"].format(subreddit=self.submission.subreddit)
-        return self.submission._reddit.post(url, data={"link": self.submission.fullname})["choices"]
+        pass
 
     def select(self, flair_template_id: str, *, text: str | None = None) -> None:
         """Select flair for submission.
@@ -82,13 +81,7 @@ class SubmissionFlair:
             submission.flair.select(template_id, text="my custom value")
 
         """
-        data = {
-            "flair_template_id": flair_template_id,
-            "link": self.submission.fullname,
-            "text": text,
-        }
-        url = API_PATH["select_flair"].format(subreddit=self.submission.subreddit)
-        self.submission._reddit.post(url, data=data)
+        pass
 
 
 class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
@@ -135,7 +128,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             submission.mod.contest_mode()
 
         """
-        self.thing._reddit.post(API_PATH["contest_mode"], data={"id": self.thing.fullname, "state": state})
+        pass
 
     def flair(
         self,
@@ -163,16 +156,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             submission.mod.flair(text="PRAW", css_class="bot")
 
         """
-        data = {
-            "css_class": css_class,
-            "link": self.thing.fullname,
-            "text": text,
-        }
-        url = API_PATH["flair"].format(subreddit=self.thing.subreddit)
-        if flair_template_id is not None:
-            data["flair_template_id"] = flair_template_id
-            url = API_PATH["select_flair"].format(subreddit=self.thing.subreddit)
-        self.thing._reddit.post(url, data=data)
+        pass
 
     def nsfw(self) -> None:
         """Mark as not safe for work.
@@ -192,7 +176,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             :meth:`.sfw`
 
         """
-        self.thing._reddit.post(API_PATH["marknsfw"], data={"id": self.thing.fullname})
+        pass
 
     def set_original_content(self) -> None:
         """Mark as original content.
@@ -213,14 +197,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             :meth:`.unset_original_content`
 
         """
-        data = {
-            "id": self.thing.id,
-            "fullname": self.thing.fullname,
-            "should_set_oc": True,
-            "executed": False,
-            "r": self.thing.subreddit,
-        }
-        self.thing._reddit.post(API_PATH["set_original_content"], data=data)
+        pass
 
     def sfw(self) -> None:
         """Mark as safe for work.
@@ -240,7 +217,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             :meth:`.nsfw`
 
         """
-        self.thing._reddit.post(API_PATH["unmarknsfw"], data={"id": self.thing.fullname})
+        pass
 
     def spoiler(self) -> None:
         """Indicate that the submission contains spoilers.
@@ -260,7 +237,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             :meth:`.unspoiler`
 
         """
-        self.thing._reddit.post(API_PATH["spoiler"], data={"id": self.thing.fullname})
+        pass
 
     def sticky(self, *, bottom: bool = True, state: bool = True) -> models.Submission:
         """Set the submission's sticky state in its subreddit.
@@ -289,13 +266,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             submission.mod.sticky()
 
         """
-        data = {"id": self.thing.fullname, "state": state}
-        if not bottom:
-            data["num"] = 1
-        try:
-            return self.thing._reddit.post(API_PATH["sticky_submission"], data=data)
-        except Conflict:
-            pass
+        pass
 
     def suggested_sort(self, *, sort: str = "blank") -> None:
         """Set the suggested sort for the comments of the submission.
@@ -305,7 +276,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             (default: ``"blank"``).
 
         """
-        self.thing._reddit.post(API_PATH["suggested_sort"], data={"id": self.thing.fullname, "sort": sort})
+        pass
 
     def unset_original_content(self) -> None:
         """Indicate that the submission is not original content.
@@ -326,14 +297,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             :meth:`.set_original_content`
 
         """
-        data = {
-            "id": self.thing.id,
-            "fullname": self.thing.fullname,
-            "should_set_oc": False,
-            "executed": False,
-            "r": self.thing.subreddit,
-        }
-        self.thing._reddit.post(API_PATH["set_original_content"], data=data)
+        pass
 
     def unspoiler(self) -> None:
         """Indicate that the submission does not contain spoilers.
@@ -353,7 +317,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             :meth:`.spoiler`
 
         """
-        self.thing._reddit.post(API_PATH["unspoiler"], data={"id": self.thing.fullname})
+        pass
 
     def update_crowd_control_level(self, level: int) -> None:
         """Change the Crowd Control level of the submission.
@@ -387,10 +351,7 @@ class SubmissionModeration(ThingModerationMixin, ModNoteMixin):
             :meth:`~.CommentModeration.show`
 
         """
-        self.thing._reddit.post(
-            API_PATH["update_crowd_control"],
-            data={"id": self.thing.fullname, "level": level},
-        )
+        pass
 
 
 class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, RedditBase):
@@ -500,7 +461,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
             submission.flair.select(template_id, text="my custom value")
 
         """
-        return SubmissionFlair(self)
+        pass
 
     @cachedproperty
     def mod(self) -> SubmissionModeration:
@@ -514,12 +475,12 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
             submission.mod.approve()
 
         """
-        return SubmissionModeration(self)
+        pass
 
     @property
     def _kind(self) -> str:
         """Return the class's kind."""
-        return self._reddit.config.kinds["submission"]
+        pass
 
     @property
     def comments(self) -> CommentForest:
@@ -551,8 +512,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
         :class:`.CommentForest`.
 
         """
-        # This assumes _comments is set so that _fetch is called when it's not.
-        return self._comments
+        pass
 
     @property
     def shortlink(self) -> str:
@@ -562,7 +522,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
         https://www.reddit.com/r/announcements/comments/eorhm/reddit_30_less_typing/.
 
         """
-        return urljoin(self._reddit.config.short_url, self.id)
+        pass
 
     def __init__(
         self,
@@ -626,12 +586,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
         chunk_size: int,
         other_submissions: list[models.Submission] | None,
     ) -> Iterator[str]:
-        all_submissions = [self.fullname]
-        if other_submissions:
-            all_submissions += [x.fullname for x in other_submissions]
-
-        for position in range(0, len(all_submissions), chunk_size):
-            yield ",".join(all_submissions[position : position + 50])
+        pass
 
     def _edit_experimental(
         self,
@@ -672,41 +627,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
             submission._edit_experimental(submission.selftext + body, inline_media=media)
 
         """
-        data = {
-            "thing_id": self.fullname,
-            "validate_on_submit": True,
-        }
-        is_richtext_json = False
-        if INLINE_MEDIA_PATTERN.search(body) and self.media_metadata:
-            is_richtext_json = True
-        if inline_media:
-            body = body.format(**{
-                placeholder: self.subreddit._upload_inline_media(media) for placeholder, media in inline_media.items()
-            })
-            is_richtext_json = True
-        if is_richtext_json:
-            richtext_json = self.subreddit._convert_to_fancypants(body)
-            if preserve_inline_media:
-                self._replace_richtext_links(richtext_json)
-            data["richtext_json"] = dumps(richtext_json)
-        else:
-            data["text"] = body
-        updated = self._reddit.post(API_PATH["edit"], data=data)
-        if not is_richtext_json:
-            updated = updated[0]
-            for attribute in [
-                "_fetched",
-                "_reddit",
-                "_submission",
-                "replies",
-                "subreddit",
-            ]:
-                if attribute in updated.__dict__:
-                    delattr(updated, attribute)
-            self.__dict__.update(updated.__dict__)
-        else:
-            self.__dict__.update(updated)
-        return self
+        pass
 
     def _fetch(self) -> None:
         data = self._fetch_data()
@@ -737,33 +658,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
         )
 
     def _replace_richtext_links(self, richtext_json: dict) -> None:
-        parsed_media_types = {
-            media_id: MEDIA_TYPE_MAPPING[value["e"]] for media_id, value in self.media_metadata.items()
-        }
-
-        for index, element in enumerate(richtext_json["document"][:]):
-            element_items = element.get("c")
-            if isinstance(element_items, str):
-                assert element.get("e") in {"gif", "img", "video"}, (
-                    "Unexpected richtext JSON schema. Please file a bug report with PRAW."
-                )  # make sure this is an inline element
-                continue  # pragma: no cover
-            for item in element.get("c"):
-                if item.get("e") == "link":
-                    ids = set(parsed_media_types)
-                    # remove extra bits from the url
-                    url = item["u"].split("https://")[1].split("?")[0]
-                    # the id is in the url somewhere, so we split by '/' and '.'
-                    matched_id = ids.intersection(re.split(r"[./]", url))
-                    if matched_id:
-                        matched_id = matched_id.pop()
-                        correct_element = {
-                            "e": parsed_media_types[matched_id],
-                            "id": matched_id,
-                        }
-                        if item.get("t") != item.get("u"):  # add caption if it exists
-                            correct_element["c"] = item["t"]
-                        richtext_json["document"][index] = correct_element
+        pass
 
     def add_fetch_param(self, key: str, value: str) -> None:
         """Add a parameter to be used for the next fetch.
@@ -780,18 +675,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
             print(submission.rtjson)
 
         """
-        if (
-            hasattr(self, "_fetched")
-            and self._fetched
-            and hasattr(self, "_reddit")
-            and self._reddit.config.warn_additional_fetch_params
-        ):
-            warn(
-                f"This {self.__class__.__name__.lower()} has already been fetched, so"
-                " adding additional fetch parameters will not have any effect.",
-                stacklevel=2,
-            )
-        self._additional_fetch_params[key] = value
+        pass
 
     def crosspost(
         self,
@@ -838,23 +722,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
             :meth:`.hide`
 
         """
-        if title is None:
-            title = self.title
-
-        data = {
-            "sr": str(subreddit),
-            "title": title,
-            "sendreplies": bool(send_replies),
-            "kind": "crosspost",
-            "crosspost_fullname": self.fullname,
-            "nsfw": bool(nsfw),
-            "spoiler": bool(spoiler),
-        }
-        for key, value in (("flair_id", flair_id), ("flair_text", flair_text)):
-            if value is not None:
-                data[key] = value
-
-        return self._reddit.post(API_PATH["submit"], data=data)
+        pass
 
     def hide(self, *, other_submissions: list[models.Submission] | None = None) -> None:
         """Hide :class:`.Submission`.
@@ -875,8 +743,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
             :meth:`.unhide`
 
         """
-        for submissions in self._chunk(chunk_size=50, other_submissions=other_submissions):
-            self._reddit.post(API_PATH["hide"], data={"id": submissions})
+        pass
 
     def mark_visited(self) -> None:
         """Mark submission as visited.
@@ -891,8 +758,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
             submission.mark_visited()
 
         """
-        data = {"links": self.fullname}
-        self._reddit.post(API_PATH["store_visits"], data=data)
+        pass
 
     def unhide(self, *, other_submissions: list[models.Submission] | None = None) -> None:
         """Unhide :class:`.Submission`.
@@ -913,8 +779,7 @@ class Submission(SubmissionListingMixin, UserContentMixin, FullnameMixin, Reddit
             :meth:`.hide`
 
         """
-        for submissions in self._chunk(chunk_size=50, other_submissions=other_submissions):
-            self._reddit.post(API_PATH["unhide"], data={"id": submissions})
+        pass
 
 
 Subreddit._submission_class = Submission

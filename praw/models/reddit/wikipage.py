@@ -64,9 +64,7 @@ class WikiPageModeration:
             reddit.subreddit("test").wiki["praw_test"].mod.remove("spez")
 
         """
-        data = {"page": self.wikipage.name, "username": str(redditor)}
-        url = API_PATH["wiki_page_editor"].format(subreddit=self.wikipage.subreddit, method="del")
-        self.wikipage._reddit.post(url, data=data)
+        pass
 
     def revert(self) -> None:
         """Revert a wikipage back to a specific revision.
@@ -107,13 +105,7 @@ class WikiPageModeration:
                 {"reason": "INVALID_CSS", "message": "Forbidden", "explanation": "%(css_error)s"}
 
         """
-        self.wikipage._reddit.post(
-            API_PATH["wiki_revert"].format(subreddit=self.wikipage.subreddit),
-            data={
-                "page": self.wikipage.name,
-                "revision": self.wikipage._revision,
-            },
-        )
+        pass
 
     def settings(self) -> dict[str, Any]:
         """Return the settings for this :class:`.WikiPage`."""
@@ -174,11 +166,7 @@ class WikiPage(RedditBase):
         subreddit: models.Subreddit,
         url: str,
     ) -> Iterator[dict[str, Redditor | WikiPage | str | int | bool | None]]:
-        for revision in ListingGenerator(subreddit._reddit, url, **generator_kwargs):
-            if revision["author"] is not None:
-                revision["author"] = Redditor(subreddit._reddit, _data=revision["author"]["data"])
-            revision["page"] = WikiPage(subreddit._reddit, subreddit, revision["page"], revision["id"])
-            yield revision
+        pass
 
     @cachedproperty
     def mod(self) -> WikiPageModeration:
@@ -191,7 +179,7 @@ class WikiPage(RedditBase):
             reddit.subreddit("test").wiki["praw_test"].mod.add("spez")
 
         """
-        return WikiPageModeration(self)
+        pass
 
     def __init__(
         self,
@@ -251,11 +239,7 @@ class WikiPage(RedditBase):
                 print(submission.title)
 
         """
-        return ListingGenerator(
-            self._reddit,
-            API_PATH["wiki_discussions"].format(subreddit=self.subreddit, page=self.name),
-            **generator_kwargs,
-        )
+        pass
 
     def edit(self, *, content: str, reason: str | None = None, **other_settings: Any) -> None:
         """Edit this wiki page's contents.
@@ -273,8 +257,7 @@ class WikiPage(RedditBase):
             page.edit(content="test wiki page")
 
         """
-        other_settings.update({"content": content, "page": self.name, "reason": reason})
-        self._reddit.post(API_PATH["wiki_edit"].format(subreddit=self.subreddit), data=other_settings)
+        pass
 
     def revision(self, revision: str) -> WikiPage:
         """Return a specific version of this page by revision ID.
@@ -286,7 +269,7 @@ class WikiPage(RedditBase):
             page = reddit.subreddit("test").wiki["praw_test"].revision("1234abc")
 
         """
-        return WikiPage(self.subreddit._reddit, self.subreddit, self.name, revision)
+        pass
 
     def revisions(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[WikiPage]:
         """Return a :class:`.ListingGenerator` for page revisions.
@@ -309,5 +292,4 @@ class WikiPage(RedditBase):
                 print(item["page"])
 
         """
-        url = API_PATH["wiki_page_revisions"].format(subreddit=self.subreddit, page=self.name)
-        return self._revision_generator(generator_kwargs=generator_kwargs, subreddit=self.subreddit, url=url)
+        pass

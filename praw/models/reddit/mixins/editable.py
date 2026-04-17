@@ -27,7 +27,7 @@ class EditableMixin:
             submission.delete()
 
         """
-        self._reddit.post(API_PATH["del"], data={"id": self.fullname})
+        pass
 
     def edit(self, body: str) -> models.Comment | models.Submission:
         """Replace the body of the object with ``body``.
@@ -48,20 +48,4 @@ class EditableMixin:
             comment.edit(edited_body)
 
         """
-        data = {
-            "text": body,
-            "thing_id": self.fullname,
-            "validate_on_submit": True,
-        }
-        updated = self._reddit.post(API_PATH["edit"], data=data)[0]
-        for attribute in [
-            "_fetched",
-            "_reddit",
-            "_submission",
-            "replies",
-            "subreddit",
-        ]:
-            if attribute in updated.__dict__:
-                delattr(updated, attribute)
-        self.__dict__.update(updated.__dict__)
-        return self
+        pass

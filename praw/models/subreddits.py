@@ -21,7 +21,7 @@ class Subreddits(PRAWBase):
 
     @staticmethod
     def _to_list(subreddit_list: list[str | models.Subreddit]) -> str:
-        return ",".join([str(x) for x in subreddit_list])
+        pass
 
     def default(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         """Return a :class:`.ListingGenerator` for default subreddits.
@@ -30,7 +30,7 @@ class Subreddits(PRAWBase):
         :class:`.ListingGenerator`.
 
         """
-        return ListingGenerator(self._reddit, API_PATH["subreddits_default"], **generator_kwargs)
+        pass
 
     def new(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         """Return a :class:`.ListingGenerator` for new subreddits.
@@ -39,7 +39,7 @@ class Subreddits(PRAWBase):
         :class:`.ListingGenerator`.
 
         """
-        return ListingGenerator(self._reddit, API_PATH["subreddits_new"], **generator_kwargs)
+        pass
 
     def popular(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         """Return a :class:`.ListingGenerator` for popular subreddits.
@@ -48,7 +48,7 @@ class Subreddits(PRAWBase):
         :class:`.ListingGenerator`.
 
         """
-        return ListingGenerator(self._reddit, API_PATH["subreddits_popular"], **generator_kwargs)
+        pass
 
     def premium(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         """Return a :class:`.ListingGenerator` for premium subreddits.
@@ -57,7 +57,7 @@ class Subreddits(PRAWBase):
         :class:`.ListingGenerator`.
 
         """
-        return ListingGenerator(self._reddit, API_PATH["subreddits_premium"], **generator_kwargs)
+        pass
 
     def recommended(
         self,
@@ -72,16 +72,7 @@ class Subreddits(PRAWBase):
             names to exclude from the results (Reddit's end may not work as expected).
 
         """
-        if not isinstance(subreddits, list):
-            msg = "subreddits must be a list"
-            raise TypeError(msg)
-        if omit_subreddits is not None and not isinstance(omit_subreddits, list):
-            msg = "omit_subreddits must be a list or None"
-            raise TypeError(msg)
-
-        params = {"omit": self._to_list(omit_subreddits or [])}
-        url = API_PATH["sub_recommended"].format(subreddits=self._to_list(subreddits))
-        return [Subreddit(self._reddit, sub["sr_name"]) for sub in self._reddit.get(url, params=params)]
+        pass
 
     def search(self, query: str, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         """Return a :class:`.ListingGenerator` of subreddits matching ``query``.
@@ -115,11 +106,7 @@ class Subreddits(PRAWBase):
         :param include_nsfw: Include subreddits labeled NSFW (default: ``True``).
 
         """
-        result = self._reddit.post(
-            API_PATH["subreddits_name_search"],
-            data={"include_over_18": include_nsfw, "exact": exact, "query": query},
-        )
-        return [self._reddit.subreddit(x) for x in result["names"]]
+        pass
 
     def stream(self, **stream_options: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         """Yield new subreddits as they are created.
@@ -130,4 +117,4 @@ class Subreddits(PRAWBase):
         Keyword arguments are passed to :func:`.stream_generator`.
 
         """
-        return stream_generator(self.new, **stream_options)
+        pass

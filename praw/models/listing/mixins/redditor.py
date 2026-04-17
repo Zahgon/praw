@@ -48,7 +48,7 @@ class RedditorListingMixin(BaseListingMixin):
                 print(comment.body.split("\\n", 1)[0][:79])
 
         """
-        return SubListing(self._reddit, self._path, "comments")
+        pass
 
     @cachedproperty
     def submissions(self) -> SubListing:
@@ -63,7 +63,7 @@ class RedditorListingMixin(BaseListingMixin):
                 print(submission.title)
 
         """
-        return SubListing(self._reddit, self._path, "submitted")
+        pass
 
     def downvoted(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Comment | models.Submission]:
         """Return a :class:`.ListingGenerator` for items the user has downvoted.
@@ -91,7 +91,7 @@ class RedditorListingMixin(BaseListingMixin):
                 print(item.id)
 
         """
-        return ListingGenerator(self._reddit, urljoin(self._path, "downvoted"), **generator_kwargs)
+        pass
 
     def hidden(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Comment | models.Submission]:
         """Return a :class:`.ListingGenerator` for items the user has hidden.
@@ -119,7 +119,7 @@ class RedditorListingMixin(BaseListingMixin):
                 print(item.id)
 
         """
-        return ListingGenerator(self._reddit, urljoin(self._path, "hidden"), **generator_kwargs)
+        pass
 
     def saved(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Comment | models.Submission]:
         """Return a :class:`.ListingGenerator` for items the user has saved.
@@ -147,7 +147,7 @@ class RedditorListingMixin(BaseListingMixin):
                 print(item.id)
 
         """
-        return ListingGenerator(self._reddit, urljoin(self._path, "saved"), **generator_kwargs)
+        pass
 
     def upvoted(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Comment | models.Submission]:
         """Return a :class:`.ListingGenerator` for items the user has upvoted.
@@ -175,4 +175,4 @@ class RedditorListingMixin(BaseListingMixin):
                 print(item.id)
 
         """
-        return ListingGenerator(self._reddit, urljoin(self._path, "upvoted"), **generator_kwargs)
+        pass

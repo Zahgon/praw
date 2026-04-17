@@ -40,9 +40,4 @@ class ReplyableMixin:
             comment.reply("reply")
 
         """
-        data = {"text": body, "thing_id": self.fullname}
-        comments = self._reddit.post(API_PATH["comment"], data=data)
-        try:
-            return comments[0]
-        except IndexError:
-            return None
+        pass

@@ -29,7 +29,7 @@ class SavableMixin:
             :meth:`.unsave`
 
         """
-        self._reddit.post(API_PATH["save"], data={"category": category, "id": self.fullname})
+        pass
 
     def unsave(self) -> None:
         """Unsave the object.
@@ -49,4 +49,4 @@ class SavableMixin:
             :meth:`.save`
 
         """
-        self._reddit.post(API_PATH["unsave"], data={"id": self.fullname})
+        pass

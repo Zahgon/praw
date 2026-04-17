@@ -29,7 +29,7 @@ class ModNoteMixin:
                 print(f"{note.label}: {note.note}")
 
         """
-        return self.thing.subreddit.mod.notes.redditors(self.thing.author, **generator_kwargs)
+        pass
 
     def create_note(self, *, label: str | None = None, note: str, **other_settings: Any) -> models.ModNote:
         """Create a moderator note on the author of this object in the subreddit it's posted in.
@@ -52,4 +52,4 @@ class ModNoteMixin:
             reddit.submission("92dd8").mod.create_note(label="HELPFUL_USER", note="Test note")
 
         """
-        return self.thing.subreddit.mod.notes.create(label=label, note=note, thing=self.thing, **other_settings)
+        pass

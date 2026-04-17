@@ -32,7 +32,7 @@ class Inbox(PRAWBase):
                 print(repr(item))
 
         """
-        return ListingGenerator(self._reddit, API_PATH["inbox"], **generator_kwargs)
+        pass
 
     def collapse(self, items: list[models.Message]) -> None:
         """Mark an inbox message as collapsed.
@@ -58,10 +58,7 @@ class Inbox(PRAWBase):
             :meth:`.Message.uncollapse`
 
         """
-        while items:
-            data = {"id": ",".join(x.fullname for x in items[:25])}
-            self._reddit.post(API_PATH["collapse"], data=data)
-            items = items[25:]
+        pass
 
     def comment_replies(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Comment]:
         """Return a :class:`.ListingGenerator` for comment replies.
@@ -77,7 +74,7 @@ class Inbox(PRAWBase):
                 print(reply.author)
 
         """
-        return ListingGenerator(self._reddit, API_PATH["comment_replies"], **generator_kwargs)
+        pass
 
     def mark_all_read(self) -> None:
         """Mark all messages as read with just one API call.
@@ -94,7 +91,7 @@ class Inbox(PRAWBase):
             the request has been fulfilled.
 
         """
-        self._reddit.post(API_PATH["read_all_messages"])
+        pass
 
     def mark_read(self, items: list[models.Comment | models.Message]) -> None:
         """Mark Comments or Messages as read.
@@ -123,10 +120,7 @@ class Inbox(PRAWBase):
             - :meth:`.Message.mark_read`
 
         """
-        while items:
-            data = {"id": ",".join(x.fullname for x in items[:25])}
-            self._reddit.post(API_PATH["read_message"], data=data)
-            items = items[25:]
+        pass
 
     def mark_unread(self, items: list[models.Comment | models.Message]) -> None:
         """Unmark Comments or Messages as read.
@@ -150,10 +144,7 @@ class Inbox(PRAWBase):
             - :meth:`.Message.mark_unread`
 
         """
-        while items:
-            data = {"id": ",".join(x.fullname for x in items[:25])}
-            self._reddit.post(API_PATH["unread_message"], data=data)
-            items = items[25:]
+        pass
 
     def mentions(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Comment]:
         r"""Return a :class:`.ListingGenerator` for mentions.
@@ -172,7 +163,7 @@ class Inbox(PRAWBase):
                 print(f"{mention.author}\\n{mention.body}\\n")
 
         """
-        return ListingGenerator(self._reddit, API_PATH["mentions"], **generator_kwargs)
+        pass
 
     def message(self, message_id: str) -> models.Message:
         """Return a :class:`.Message` corresponding to ``message_id``.
@@ -186,11 +177,7 @@ class Inbox(PRAWBase):
             message = reddit.inbox.message("7bnlgu")
 
         """
-        listing = self._reddit.get(API_PATH["message"].format(id=message_id))
-        messages = {message.fullname: message for message in [listing[0], *listing[0].replies]}
-        for _fullname, message in messages.items():
-            message.parent = messages.get(message.parent_id)
-        return messages[f"t4_{message_id.lower()}"]
+        pass
 
     def messages(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Message]:
         """Return a :class:`.ListingGenerator` for inbox messages.
@@ -206,7 +193,7 @@ class Inbox(PRAWBase):
                 print(message.subject)
 
         """
-        return ListingGenerator(self._reddit, API_PATH["messages"], **generator_kwargs)
+        pass
 
     def sent(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Message]:
         """Return a :class:`.ListingGenerator` for sent messages.
@@ -222,7 +209,7 @@ class Inbox(PRAWBase):
                 print(message.dest)
 
         """
-        return ListingGenerator(self._reddit, API_PATH["sent"], **generator_kwargs)
+        pass
 
     def stream(self, **stream_options: str | int | dict[str, str]) -> Iterator[models.Comment | models.Message]:
         """Yield new inbox items as they become available.
@@ -240,7 +227,7 @@ class Inbox(PRAWBase):
                 print(item)
 
         """
-        return stream_generator(self.unread, **stream_options)
+        pass
 
     def submission_replies(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Comment]:
         """Return a :class:`.ListingGenerator` for submission replies.
@@ -256,7 +243,7 @@ class Inbox(PRAWBase):
                 print(reply.author)
 
         """
-        return ListingGenerator(self._reddit, API_PATH["submission_replies"], **generator_kwargs)
+        pass
 
     def uncollapse(self, items: list[models.Message]) -> None:
         """Mark an inbox message as uncollapsed.
@@ -282,10 +269,7 @@ class Inbox(PRAWBase):
             :meth:`.Message.collapse`
 
         """
-        while items:
-            data = {"id": ",".join(x.fullname for x in items[:25])}
-            self._reddit.post(API_PATH["uncollapse"], data=data)
-            items = items[25:]
+        pass
 
     def unread(
         self,
@@ -316,5 +300,4 @@ class Inbox(PRAWBase):
                     print(item.author)
 
         """
-        self._safely_add_arguments(arguments=generator_kwargs, key="params", mark=mark_read)
-        return ListingGenerator(self._reddit, API_PATH["unread"], **generator_kwargs)
+        pass

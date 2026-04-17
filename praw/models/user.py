@@ -53,7 +53,7 @@ class User(PRAWBase):
             print(original_preferences == new_preferences)  # True, no change
 
         """
-        return Preferences(self._reddit)
+        pass
 
     def __init__(self, reddit: praw.Reddit) -> None:
         """Initialize an :class:`.User` instance.
@@ -65,7 +65,7 @@ class User(PRAWBase):
 
     def blocked(self) -> list[models.Redditor]:
         r"""Return a :class:`.RedditorList` of blocked :class:`.Redditor`\ s."""
-        return self._reddit.get(API_PATH["blocked"])
+        pass
 
     def contributor_subreddits(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         r"""Return a :class:`.ListingGenerator` of contributor :class:`.Subreddit`\ s.
@@ -83,7 +83,7 @@ class User(PRAWBase):
                 print(str(subreddit))
 
         """
-        return ListingGenerator(self._reddit, API_PATH["my_contributor"], **generator_kwargs)
+        pass
 
     def friends(self, *, user: str | models.Redditor | None = None) -> list[models.Redditor] | models.Redditor:
         r"""Return a :class:`.RedditorList` of friends or a :class:`.Redditor` in the friends list.
@@ -99,8 +99,7 @@ class User(PRAWBase):
             the specified :class:`.Redditor`.
 
         """
-        endpoint = API_PATH["friends"] if user is None else API_PATH["friend_v1"].format(user=str(user))
-        return self._reddit.get(endpoint)
+        pass
 
     def karma(self) -> dict[models.Subreddit, dict[str, int]]:
         r"""Return a dictionary mapping :class:`.Subreddit`\ s to their karma.
@@ -116,12 +115,7 @@ class User(PRAWBase):
             preferably through :py:meth:`dict.items`.
 
         """
-        karma_map = {}
-        for row in self._reddit.get(API_PATH["karma"])["data"]:
-            subreddit = Subreddit(self._reddit, row["sr"])
-            del row["sr"]
-            karma_map[subreddit] = row
-        return karma_map
+        pass
 
     def me(self, *, use_cache: bool = True) -> models.Redditor | None:
         """Return a :class:`.Redditor` instance for the authenticated user.
@@ -162,11 +156,11 @@ class User(PRAWBase):
             :meth:`.Redditor.moderated`
 
         """
-        return ListingGenerator(self._reddit, API_PATH["my_moderator"], **generator_kwargs)
+        pass
 
     def multireddits(self) -> list[models.Multireddit]:
         r"""Return a list of :class:`.Multireddit`\ s belonging to the user."""
-        return self._reddit.get(API_PATH["my_multireddits"])
+        pass
 
     def pin(self, submission: models.Submission, *, num: int | None = None, state: bool = True) -> models.Submission:
         """Set the pin state of a submission on the authenticated user's profile.
@@ -213,16 +207,7 @@ class User(PRAWBase):
             reddit.user.pin(submission)
 
         """
-        data = {
-            "id": submission.fullname,
-            "num": num,
-            "state": state,
-            "to_profile": True,
-        }
-        try:
-            return self._reddit.post(API_PATH["sticky_submission"], data=data)
-        except Conflict:
-            pass
+        pass
 
     def subreddits(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Subreddit]:
         r"""Return a :class:`.ListingGenerator` of :class:`.Subreddit`\ s the user is subscribed to.
@@ -238,7 +223,7 @@ class User(PRAWBase):
                 print(str(subreddit))
 
         """
-        return ListingGenerator(self._reddit, API_PATH["my_subreddits"], **generator_kwargs)
+        pass
 
     def trusted(self) -> list[models.Redditor]:
         r"""Return a :class:`.RedditorList` of trusted :class:`.Redditor`\ s.
@@ -253,4 +238,4 @@ class User(PRAWBase):
                 print(f"User: {user.name}, time: {user.date}")
 
         """
-        return self._reddit.get(API_PATH["trusted"])
+        pass

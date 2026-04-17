@@ -85,8 +85,7 @@ class RemovalReason(RedditBase):
             reddit.subreddit("test").mod.removal_reasons["141vv5c16py7d"].delete()
 
         """
-        url = API_PATH["removal_reason"].format(subreddit=self.subreddit, id=self.id)
-        self._reddit.delete(url)
+        pass
 
     def update(self, *, message: str | None = None, title: str | None = None) -> None:
         """Update the removal reason from this subreddit.
@@ -125,11 +124,7 @@ class SubredditRemovalReasons:
         :returns: A list of instances of :class:`.RemovalReason`.
 
         """
-        response = self._reddit.get(API_PATH["removal_reasons_list"].format(subreddit=self.subreddit))
-        return [
-            RemovalReason(self._reddit, self.subreddit, _data=response["data"][reason_id])
-            for reason_id in response["order"]
-        ]
+        pass
 
     def __getitem__(self, reason_id: SupportsIndex) -> RemovalReason:
         """Return the Removal Reason with the ID/number/slice ``reason_id``.

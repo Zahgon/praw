@@ -25,7 +25,7 @@ class InboxableMixin:
             comment.author.block()
 
         """
-        self._reddit.post(API_PATH["block"], data={"id": self.fullname})
+        pass
 
     def collapse(self) -> None:
         """Mark the item as collapsed.
@@ -48,7 +48,7 @@ class InboxableMixin:
             :meth:`.uncollapse`
 
         """
-        self._reddit.inbox.collapse([self])
+        pass
 
     def mark_read(self) -> None:
         """Mark a single inbox item as read.
@@ -75,7 +75,7 @@ class InboxableMixin:
         :meth:`.Inbox.mark_all_read`
 
         """
-        self._reddit.inbox.mark_read([self])
+        pass
 
     def mark_unread(self) -> None:
         """Mark the item as unread.
@@ -99,7 +99,7 @@ class InboxableMixin:
             :meth:`.mark_read`
 
         """
-        self._reddit.inbox.mark_unread([self])
+        pass
 
     def uncollapse(self) -> None:
         """Mark the item as uncollapsed.
@@ -123,4 +123,4 @@ class InboxableMixin:
             :meth:`.collapse`
 
         """
-        self._reddit.inbox.uncollapse([self])
+        pass

@@ -76,10 +76,7 @@ class Config:
         :raises: :class:`.ClientException` if it is not set.
 
         """
-        if self._short_url is self.CONFIG_NOT_SET:
-            msg = "No short domain specified."
-            raise ClientException(msg)
-        return self._short_url
+        pass
 
     def __init__(
         self,

@@ -51,39 +51,11 @@ class MoreComments(PRAWBase):
         return f"<{self.__class__.__name__} count={self.count}, children={children!r}>"
 
     def _continue_comments(self, *, update: bool) -> list[CommentForest]:
-        assert not self.children, "Please file a bug report with PRAW."
-        parent = self._load_comment(self.parent_id.split("_", 1)[1])
-        self._comments = parent.replies
-        if update:
-            for comment in self._comments:
-                comment.submission = self.submission
-        return self._comments
+        pass
 
     def _load_comment(self, comment_id: str) -> models.Comment:
-        path = f"{API_PATH['submission'].format(id=self.submission.id)}_/{comment_id}"
-        _, comments = self._reddit.get(
-            path,
-            params={
-                "limit": self.submission.comment_limit,
-                "sort": self.submission.comment_sort,
-            },
-        )
-        assert len(comments.children) == 1, "Please file a bug report with PRAW."
-        return comments.children[0]
+        pass
 
     def comments(self, *, update: bool = True) -> list[CommentForest]:
         """Fetch and return the comments for a single :class:`.MoreComments` object."""
-        if self._comments is None:
-            if self.count == 0:  # Handle "continue this thread"
-                return self._continue_comments(update=update)
-            assert self.children, "Please file a bug report with PRAW."
-            data = {
-                "children": ",".join(self.children),
-                "link_id": self.submission.fullname,
-                "sort": self.submission.comment_sort,
-            }
-            self._comments = self._reddit.post(API_PATH["morechildren"], data=data)
-            if update:
-                for comment in self._comments:
-                    comment.submission = self.submission
-        return self._comments
+        pass

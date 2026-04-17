@@ -75,31 +75,7 @@ class ListingGenerator(PRAWBase, Iterator):
     def _extract_sublist(
         self, listing: dict[str, Any] | list[Listing]
     ) -> Listing | FlairListing | ModNoteListing | dict[str, Any] | list[Listing]:
-        if isinstance(listing, list):
-            return listing[1]  # for submission duplicates
-        if isinstance(listing, dict):
-            classes = [FlairListing, ModNoteListing]
-
-            for listing_type in classes:
-                if listing_type.CHILD_ATTRIBUTE in listing:
-                    return listing_type(self._reddit, listing)
-            else:  # noqa: PLW0120
-                msg = "The generator returned a dictionary PRAW didn't recognize. File a bug report at PRAW."
-                raise ValueError(msg)
-        return listing
+        pass
 
     def _next_batch(self) -> None:
-        if self._exhausted:
-            raise StopIteration
-
-        self._listing = self._reddit.get(self.url, params=self.params)
-        self._listing = self._extract_sublist(self._listing)
-        self._list_index = 0
-
-        if not self._listing:
-            raise StopIteration
-
-        if self._listing.after and self._listing.after != self.params.get(self._listing.AFTER_PARAM):
-            self.params[self._listing.AFTER_PARAM] = self._listing.after
-        else:
-            self._exhausted = True
+        pass

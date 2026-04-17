@@ -82,9 +82,7 @@ class PollData(PRAWBase):
             is no choice.
 
         """
-        if self._user_selection is None:
-            return None
-        return self.option(self._user_selection)
+        pass
 
     def __setattr__(self, attribute: str, value: Any) -> None:
         """Objectify the options attribute, and save user_selection."""
@@ -104,9 +102,4 @@ class PollData(PRAWBase):
         :raises: :py:class:`KeyError` if no option exists with the specified ID.
 
         """
-        for option in self.options:
-            if option.id == option_id:
-                return option
-
-        msg = f"No poll option with ID {option_id!r}."
-        raise KeyError(msg)
+        pass

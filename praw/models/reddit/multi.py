@@ -92,7 +92,7 @@ class Multireddit(SubredditListingMixin, RedditBase):
                 print(submission)
 
         """
-        return SubredditStream(self)
+        pass
 
     def __init__(self, reddit: praw.Reddit, _data: dict[str, Any]) -> None:
         """Initialize a :class:`.Multireddit` instance."""
@@ -171,8 +171,7 @@ class Multireddit(SubredditListingMixin, RedditBase):
             reddit.multireddit(redditor="bboe", name="test").delete()
 
         """
-        path = API_PATH["multireddit_api"].format(multi=self.name, user=self._author.name)
-        self._reddit.delete(path)
+        pass
 
     def remove(self, subreddit: models.Subreddit) -> None:
         """Remove a subreddit from this multireddit.
@@ -187,9 +186,7 @@ class Multireddit(SubredditListingMixin, RedditBase):
             reddit.multireddit(redditor="bboe", name="test").remove(subreddit)
 
         """
-        url = API_PATH["multireddit_update"].format(multi=self.name, user=self._author, subreddit=subreddit)
-        self._reddit.delete(url, data={"model": dumps({"name": str(subreddit)})})
-        self._reset_attributes("subreddits")
+        pass
 
     def update(
         self,

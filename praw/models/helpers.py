@@ -60,7 +60,7 @@ class DraftHelper(PRAWBase):
         :returns: A list of :class:`.Draft` instances.
 
         """
-        return self._reddit.get(API_PATH["drafts"], params={"md_body": True})
+        pass
 
     def create(
         self,
@@ -110,27 +110,7 @@ class DraftHelper(PRAWBase):
         :returns: The new :class:`.Draft` object.
 
         """
-        if selftext and url:
-            msg = "Exactly one of 'selftext' or 'url' must be provided."
-            raise TypeError(msg)
-        if isinstance(subreddit, str):
-            subreddit = self._reddit.subreddit(subreddit)
-
-        data = Draft._prepare_data(
-            flair_id=flair_id,
-            flair_text=flair_text,
-            is_public_link=is_public_link,
-            nsfw=nsfw,
-            original_content=original_content,
-            selftext=selftext,
-            send_replies=send_replies,
-            spoiler=spoiler,
-            subreddit=subreddit,
-            title=title,
-            url=url,
-            **draft_kwargs,
-        )
-        return self._reddit.post(API_PATH["draft"], data=data)
+        pass
 
 
 class LiveHelper(PRAWBase):
@@ -170,15 +150,7 @@ class LiveHelper(PRAWBase):
         :returns: The new :class:`.LiveThread` object.
 
         """
-        return self._reddit.post(
-            API_PATH["livecreate"],
-            data={
-                "description": description,
-                "nsfw": nsfw,
-                "resources": resources,
-                "title": title,
-            },
-        )
+        pass
 
     def info(self, ids: list[str]) -> Iterator[models.LiveThread]:
         """Fetch information about each live thread in ``ids``.
@@ -235,7 +207,7 @@ class LiveHelper(PRAWBase):
             thread = reddit.live.now()  # LiveThread object or None
 
         """
-        return self._reddit.get(API_PATH["live_now"])
+        pass
 
 
 class MultiredditHelper(PRAWBase):
@@ -286,16 +258,7 @@ class MultiredditHelper(PRAWBase):
         :returns: The new :class:`.Multireddit` object.
 
         """
-        model = {
-            "description_md": description_md,
-            "display_name": display_name,
-            "icon_name": icon_name,
-            "key_color": key_color,
-            "subreddits": [{"name": str(sub)} for sub in subreddits],
-            "visibility": visibility,
-            "weighting_scheme": weighting_scheme,
-        }
-        return self._reddit.post(API_PATH["multireddit_base"], data={"model": dumps(model)})
+        pass
 
 
 class SubredditHelper(PRAWBase):
@@ -341,13 +304,4 @@ class SubredditHelper(PRAWBase):
             settings.
 
         """
-        Subreddit._create_or_update(
-            _reddit=self._reddit,
-            link_type=link_type,
-            name=name,
-            subreddit_type=subreddit_type,
-            title=title or name,
-            wikimode=wikimode,
-            **other_settings,
-        )
-        return self(name)
+        pass

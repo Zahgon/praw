@@ -28,7 +28,7 @@ class InboxToggleableMixin:
             :meth:`.enable_inbox_replies`
 
         """
-        self._reddit.post(API_PATH["sendreplies"], data={"id": self.fullname, "state": False})
+        pass
 
     def enable_inbox_replies(self) -> None:
         """Enable inbox replies for the item.
@@ -52,4 +52,4 @@ class InboxToggleableMixin:
             :meth:`.disable_inbox_replies`
 
         """
-        self._reddit.post(API_PATH["sendreplies"], data={"id": self.fullname, "state": True})
+        pass

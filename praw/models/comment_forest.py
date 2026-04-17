@@ -44,17 +44,7 @@ class CommentForest:
         return len(self._comments)
 
     def _insert_comment(self, comment: models.Comment) -> None:
-        if comment.name in self._submission._comments_by_id:
-            raise DuplicateReplaceException
-        comment.submission = self._submission
-        if isinstance(comment, MoreComments) or comment.is_root:
-            self._comments.append(comment)
-        else:
-            assert comment.parent_id in self._submission._comments_by_id, (
-                "PRAW Error occurred. Please file a bug report and include the code that caused the error."
-            )
-            parent = self._submission._comments_by_id[comment.parent_id]
-            parent.replies._comments.append(comment)
+        pass
 
     def list(
         self,
@@ -65,14 +55,7 @@ class CommentForest:
         was not called first.
 
         """
-        comments = []
-        queue = list(self)
-        while queue:
-            comment = queue.pop(0)
-            comments.append(comment)
-            if not isinstance(comment, MoreComments):
-                queue.extend(comment.replies)
-        return comments
+        pass
 
     @staticmethod
     def _gather_more_comments(
@@ -81,20 +64,7 @@ class CommentForest:
         parent_tree: list[models.MoreComments] | None = None,
     ) -> list[MoreComments]:
         """Return a list of :class:`.MoreComments` objects obtained from tree."""
-        more_comments = []
-        queue = [(None, x) for x in tree]
-        while queue:
-            parent, comment = queue.pop(0)
-            if isinstance(comment, MoreComments):
-                heappush(more_comments, comment)
-                if parent:
-                    comment._remove_from = parent.replies._comments
-                else:
-                    comment._remove_from = parent_tree or tree
-            else:
-                for item in comment.replies:
-                    queue.append((comment, item))
-        return more_comments
+        pass
 
     def __init__(
         self,
@@ -172,31 +142,4 @@ class CommentForest:
             method again will result in a :class:`.DuplicateReplaceException`.
 
         """
-        remaining = limit
-        more_comments = self._gather_more_comments(self._comments)
-        skipped = []
-
-        # Fetch largest more_comments until reaching the limit or the threshold
-        while more_comments:
-            item = heappop(more_comments)
-            if (remaining is not None and remaining <= 0) or item.count < threshold:
-                skipped.append(item)
-                item._remove_from.remove(item)
-                continue
-
-            new_comments = item.comments(update=False)
-            if remaining is not None:
-                remaining -= 1
-
-            # Add new MoreComment objects to the heap of more_comments
-            for more in self._gather_more_comments(new_comments, parent_tree=self._comments):
-                more.submission = self._submission
-                heappush(more_comments, more)
-            # Insert all items into the tree
-            for comment in new_comments:
-                self._insert_comment(comment)
-
-            # Remove from forest
-            item._remove_from.remove(item)
-
-        return more_comments + skipped
+        pass

@@ -70,9 +70,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
     @classmethod
     def from_data(cls, reddit: praw.Reddit, data: dict[str, Any]) -> Redditor | None:
         """Return an instance of :class:`.Redditor`, or ``None`` from ``data``."""
-        if data == "[deleted]":
-            return None
-        return cls(reddit, data)
+        pass
 
     @cachedproperty
     def notes(self) -> models.RedditorModNotes:
@@ -94,9 +92,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
                 print(f"{note.label}: {note.note}")
 
         """
-        from praw.models.mod_notes import RedditorModNotes  # noqa: PLC0415
-
-        return RedditorModNotes(self._reddit, self)
+        pass
 
     @cachedproperty
     def stream(self) -> models.reddit.redditor.RedditorStream:
@@ -119,16 +115,16 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
                 print(submission)
 
         """
-        return RedditorStream(self)
+        pass
 
     @property
     def _kind(self) -> str:
         """Return the class's kind."""
-        return self._reddit.config.kinds["redditor"]
+        pass
 
     @property
     def _path(self) -> str:
-        return API_PATH["user"].format(user=self)
+        pass
 
     def __init__(
         self,
@@ -184,8 +180,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
         return self._reddit.get(API_PATH["user_by_fullname"], params={"ids": fullname})[fullname]["name"]
 
     def _friend(self, *, data: dict[str, Any], method: str) -> None:
-        url = API_PATH["friend_v1"].format(user=self)
-        self._reddit.request(data=dumps(data), method=method, path=url)
+        pass
 
     def block(self) -> None:
         """Block the :class:`.Redditor`.
@@ -205,7 +200,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
             :meth:`.trust`
 
         """
-        self._reddit.post(API_PATH["block_user"], params={"name": self.name})
+        pass
 
     def distrust(self) -> None:
         """Remove the :class:`.Redditor` from your whitelist of trusted users.
@@ -221,7 +216,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
             :meth:`.trust`
 
         """
-        self._reddit.post(API_PATH["remove_whitelisted"], data={"name": self.name})
+        pass
 
     def friend(self, *, note: str | None = None) -> None:
         """Friend the :class:`.Redditor`.
@@ -244,7 +239,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
             reddit.redditor("spez").friend(note="My favorite admin")
 
         """
-        self._friend(data={"note": note} if note else {}, method="PUT")
+        pass
 
     def friend_info(self) -> models.Redditor:
         """Return a :class:`.Redditor` instance with specific friend-related attributes.
@@ -260,7 +255,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
             friend_data = info.date
 
         """
-        return self._reddit.get(API_PATH["friend_v1"].format(user=self))
+        pass
 
     def moderated(self) -> list[models.Subreddit]:
         """Return a list of the redditor's moderated subreddits.
@@ -307,7 +302,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
             :meth:`.User.moderator_subreddits`
 
         """
-        return self._reddit.get(API_PATH["moderated"].format(user=self)) or []
+        pass
 
     def multireddits(self) -> list[models.Multireddit]:
         """Return a list of the redditor's public multireddits.
@@ -319,7 +314,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
             multireddits = reddit.redditor("spez").multireddits()
 
         """
-        return self._reddit.get(API_PATH["multireddit_user"].format(user=self))
+        pass
 
     def trophies(self) -> list[models.Trophy]:
         """Return a list of the redditor's trophies.
@@ -338,7 +333,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
                 print(trophy.description)
 
         """
-        return list(self._reddit.get(API_PATH["trophies"].format(user=self)))
+        pass
 
     def trust(self) -> None:
         """Add the :class:`.Redditor` to your whitelist of trusted users.
@@ -377,7 +372,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
             - :meth:`.trusted`
 
         """
-        self._reddit.post(API_PATH["add_whitelisted"], data={"name": self.name})
+        pass
 
     def unblock(self) -> None:
         """Unblock the :class:`.Redditor`.
@@ -389,13 +384,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
             reddit.redditor("spez").unblock()
 
         """
-        data = {
-            "container": self._reddit.user.me().fullname,
-            "name": str(self),
-            "type": "enemy",
-        }
-        url = API_PATH["unfriend"].format(subreddit="all")
-        self._reddit.post(url, data=data)
+        pass
 
     def unfriend(self) -> None:
         """Unfriend the :class:`.Redditor`.
@@ -407,7 +396,7 @@ class Redditor(MessageableMixin, RedditorListingMixin, FullnameMixin, RedditBase
             reddit.redditor("spez").unfriend()
 
         """
-        self._friend(data={"id": str(self)}, method="DELETE")
+        pass
 
 
 class RedditorStream:
@@ -437,7 +426,7 @@ class RedditorStream:
                 print(comment)
 
         """
-        return stream_generator(self.redditor.comments.new, **stream_options)
+        pass
 
     def submissions(self, **stream_options: str | int | dict[str, str]) -> Iterator[models.Submission]:
         """Yield new submissions as they become available.
@@ -455,4 +444,4 @@ class RedditorStream:
                 print(submission)
 
         """
-        return stream_generator(self.redditor.submissions.new, **stream_options)
+        pass

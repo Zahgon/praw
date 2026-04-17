@@ -31,10 +31,7 @@ class BaseListingMixin(PRAWBase):
 
     def _prepare(self, *, arguments: dict[str, Any], sort: str) -> str:
         """Fix for :class:`.Redditor` methods that use a query param rather than subpath."""
-        if self.__dict__.get("_listing_use_sort"):
-            self._safely_add_arguments(arguments=arguments, key="params", sort=sort)
-            return self._path
-        return urljoin(self._path, sort)
+        pass
 
     def controversial(
         self,
@@ -66,10 +63,7 @@ class BaseListingMixin(PRAWBase):
             reddit.subreddit("all").controversial(time_filter="hour")
 
         """
-        self._validate_time_filter(time_filter)
-        self._safely_add_arguments(arguments=generator_kwargs, key="params", t=time_filter)
-        url = self._prepare(arguments=generator_kwargs, sort="controversial")
-        return ListingGenerator(self._reddit, url, **generator_kwargs)
+        pass
 
     def hot(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[Any]:
         """Return a :class:`.ListingGenerator` for hot items.
@@ -89,9 +83,7 @@ class BaseListingMixin(PRAWBase):
             reddit.subreddit("all").hot()
 
         """
-        generator_kwargs.setdefault("params", {})
-        url = self._prepare(arguments=generator_kwargs, sort="hot")
-        return ListingGenerator(self._reddit, url, **generator_kwargs)
+        pass
 
     def new(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[Any]:
         """Return a :class:`.ListingGenerator` for new items.
@@ -111,9 +103,7 @@ class BaseListingMixin(PRAWBase):
             reddit.subreddit("all").new()
 
         """
-        generator_kwargs.setdefault("params", {})
-        url = self._prepare(arguments=generator_kwargs, sort="new")
-        return ListingGenerator(self._reddit, url, **generator_kwargs)
+        pass
 
     def top(
         self,
@@ -143,7 +133,4 @@ class BaseListingMixin(PRAWBase):
             reddit.subreddit("all").top(time_filter="hour")
 
         """
-        self._validate_time_filter(time_filter)
-        self._safely_add_arguments(arguments=generator_kwargs, key="params", t=time_filter)
-        url = self._prepare(arguments=generator_kwargs, sort="top")
-        return ListingGenerator(self._reddit, url, **generator_kwargs)
+        pass

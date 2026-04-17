@@ -23,7 +23,7 @@ class CommentHelper(PRAWBase):
 
     @property
     def _path(self) -> str:
-        return urljoin(self.subreddit._path, "comments/")
+        pass
 
     def __call__(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.Comment]:
         """Return a :class:`.ListingGenerator` for the :class:`.Subreddit`'s comments.
@@ -63,7 +63,7 @@ class SubredditListingMixin(BaseListingMixin, RisingListingMixin):
                 print(comment.author)
 
         """
-        return CommentHelper(self)
+        pass
 
     def __init__(self, reddit: praw.Reddit, _data: dict[str, Any] | None) -> None:
         """Initialize a :class:`.SubredditListingMixin` instance.

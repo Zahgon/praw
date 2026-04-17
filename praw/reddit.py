@@ -89,14 +89,12 @@ class Reddit:
 
     @property
     def _next_unique(self) -> int:
-        value = self._unique_counter
-        self._unique_counter += 1
-        return value
+        pass
 
     @property
     def read_only(self) -> bool:
         """Return ``True`` when using the ``ReadOnlyAuthorizer``."""
-        return self._core == self._read_only_core
+        pass
 
     @read_only.setter
     def read_only(self, value: bool) -> None:
@@ -106,13 +104,7 @@ class Reddit:
             only the ``ReadOnlyAuthorizer`` is available.
 
         """
-        if value:
-            self._core = self._read_only_core
-        elif self._authorized_core is None:
-            msg = "read_only cannot be unset as only the ReadOnlyAuthorizer is available."
-            raise ClientException(msg)
-        else:
-            self._core = self._authorized_core
+        pass
 
     def __enter__(self) -> Self:
         """Handle the context manager open."""
@@ -581,13 +573,7 @@ class Reddit:
 
     def _resolve_share_url(self, url: str) -> str:
         """Return the canonical URL for a given share URL."""
-        parts = urlparse(url).path.rstrip("/").split("/")
-        if "s" in parts:  # handling new share urls from mobile apps
-            try:
-                self.get(url)
-            except Redirect as e:
-                return e.response.next.url
-        return url
+        pass
 
     def comment(self, id: str | None = None, *, url: str | None = None) -> models.Comment:
         """Return a lazy instance of :class:`.Comment`.
@@ -601,9 +587,7 @@ class Reddit:
             :meth:`~.Comment.refresh` on the returned :class:`.Comment`.
 
         """
-        if url:
-            url = self._resolve_share_url(url)
-        return models.Comment(self, id=id, url=url)
+        pass
 
     def delete(
         self,
@@ -624,7 +608,7 @@ class Reddit:
         :param params: The query parameters to add to the request (default: ``None``).
 
         """
-        return self._objectify_request(data=data, json=json, method="DELETE", params=params, path=path)
+        pass
 
     def domain(self, domain: str) -> models.DomainListing:
         """Return an instance of :class:`.DomainListing`.
@@ -632,7 +616,7 @@ class Reddit:
         :param domain: The domain to obtain submission listings for.
 
         """
-        return models.DomainListing(self, domain)
+        pass
 
     def get(
         self,
@@ -826,7 +810,7 @@ class Reddit:
         Either ``name`` or ``fullname`` can be provided, but not both.
 
         """
-        return models.Redditor(self, name=name, fullname=fullname)
+        pass
 
     def request(
         self,
@@ -894,9 +878,7 @@ class Reddit:
         Either ``id`` or ``url`` can be provided, but not both.
 
         """
-        if url:
-            url = self._resolve_share_url(url)
-        return models.Submission(self, id=id, url=url)
+        pass
 
     def username_available(self, name: str) -> bool:
         """Check to see if the username is available.
@@ -908,4 +890,4 @@ class Reddit:
             reddit.username_available("bboe")
 
         """
-        return self._objectify_request(method="GET", params={"user": name}, path=API_PATH["username_available"])
+        pass

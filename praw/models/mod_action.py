@@ -16,8 +16,8 @@ class ModAction(PRAWBase):
     @property
     def mod(self) -> models.Redditor:
         """Return the :class:`.Redditor` who the action was issued by."""
-        return self._reddit.redditor(self._mod)
+        pass
 
     @mod.setter
     def mod(self, value: str | models.Redditor) -> None:
-        self._mod = value
+        pass

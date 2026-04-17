@@ -21,12 +21,7 @@ class RedditErrorItem:
     @property
     def error_message(self) -> str:
         """Get the completed error message string."""
-        error_str = self.error_type
-        if self.message:
-            error_str += f": {self.message!r}"
-        if self.field:
-            error_str += f" on field {self.field!r}"
-        return error_str
+        pass
 
     def __eq__(self, other: RedditErrorItem | list[str]) -> bool:
         """Check for equality."""

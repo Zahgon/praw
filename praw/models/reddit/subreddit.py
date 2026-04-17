@@ -109,8 +109,7 @@ class Modmail:
 
     def _build_subreddit_list(self, other_subreddits: list[models.Subreddit] | None) -> str:
         """Return a comma-separated list of subreddit display names."""
-        subreddits = [self.subreddit] + (other_subreddits or [])
-        return ",".join(str(subreddit) for subreddit in subreddits)
+        pass
 
     def bulk_read(
         self,
@@ -144,11 +143,7 @@ class Modmail:
             subreddit.modmail.bulk_read(state="notifications")
 
         """
-        params = {"entity": self._build_subreddit_list(other_subreddits)}
-        if state:
-            params["state"] = state
-        response = self.subreddit._reddit.post(API_PATH["modmail_bulk_read"], params=params)
-        return [self(conversation_id) for conversation_id in response["conversation_ids"]]
+        pass
 
     def conversations(
         self,
@@ -179,15 +174,7 @@ class Modmail:
             conversations = reddit.subreddit("all").modmail.conversations(state="mod")
 
         """
-        params = {}
-        if self.subreddit != "all":
-            params["entity"] = self._build_subreddit_list(other_subreddits)
-        Subreddit._safely_add_arguments(arguments=generator_kwargs, key="params", sort=sort, state=state, **params)
-        return ListingGenerator(
-            self.subreddit._reddit,
-            API_PATH["modmail_conversations"],
-            **generator_kwargs,
-        )
+        pass
 
     def create(
         self,
@@ -216,14 +203,7 @@ class Modmail:
             subreddit.modmail.create(subject="Subject", body="Body", recipient=redditor)
 
         """
-        data = {
-            "body": body,
-            "isAuthorHidden": author_hidden,
-            "srName": self.subreddit,
-            "subject": subject,
-            "to": recipient,
-        }
-        return self.subreddit._reddit.post(API_PATH["modmail_conversations"], data=data)
+        pass
 
     def subreddits(self) -> Iterator[models.Subreddit]:
         """Yield subreddits using the new modmail that the user moderates.
@@ -235,11 +215,7 @@ class Modmail:
             subreddits = reddit.subreddit("all").modmail.subreddits()
 
         """
-        response = self.subreddit._reddit.get(API_PATH["modmail_subreddits"])
-        for value in response["subreddits"].values():
-            subreddit = self.subreddit._reddit.subreddit(value["display_name"])
-            subreddit.last_updated = value["lastUpdated"]
-            yield subreddit
+        pass
 
     def unread_count(self) -> dict[str, int]:
         """Return unread conversation count by conversation state.
@@ -259,7 +235,7 @@ class Modmail:
             print(unread_counts["mod"])
 
         """
-        return self.subreddit._reddit.get(API_PATH["modmail_unread_count"])
+        pass
 
 
 class SubredditFilters:
@@ -334,12 +310,7 @@ class SubredditFilters:
         :raises: ``prawcore.NotFound`` when calling on a non-special subreddit.
 
         """
-        url = API_PATH["subreddit_filter"].format(
-            special=self.subreddit,
-            user=self.subreddit._reddit.user.me(),
-            subreddit=str(subreddit),
-        )
-        self.subreddit._reddit.delete(url)
+        pass
 
 
 class SubredditFlair:
@@ -361,7 +332,7 @@ class SubredditFlair:
                 print(template)
 
         """
-        return SubredditLinkFlairTemplates(self.subreddit)
+        pass
 
     @cachedproperty
     def templates(
@@ -379,7 +350,7 @@ class SubredditFlair:
                 print(template)
 
         """
-        return SubredditRedditorFlairTemplates(self.subreddit)
+        pass
 
     def __call__(
         self,
@@ -443,16 +414,7 @@ class SubredditFlair:
         introduces them.
 
         """
-        data = {
-            "flair_enabled": bool(position),
-            "flair_position": position or "right",
-            "flair_self_assign_enabled": self_assign,
-            "link_flair_position": link_position or "",
-            "link_flair_self_assign_enabled": link_self_assign,
-        }
-        data.update(settings)
-        url = API_PATH["flairconfig"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url, data=data)
+        pass
 
     def delete(self, redditor: models.Redditor | str) -> None:
         """Delete flair for a :class:`.Redditor`.
@@ -465,8 +427,7 @@ class SubredditFlair:
             once.
 
         """
-        url = API_PATH["deleteflair"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url, data={"name": str(redditor)})
+        pass
 
     def delete_all(self) -> list[dict[str, str | bool | dict[str, str]]]:
         """Delete all :class:`.Redditor` flair in the :class:`.Subreddit`.
@@ -474,7 +435,7 @@ class SubredditFlair:
         :returns: List of dictionaries indicating the success or failure of each delete.
 
         """
-        return self.update(x["user"] for x in self())
+        pass
 
     def set(
         self,
@@ -508,17 +469,7 @@ class SubredditFlair:
             )
 
         """
-        if css_class and flair_template_id is not None:
-            msg = "Parameter 'css_class' cannot be used in conjunction with 'flair_template_id'."
-            raise TypeError(msg)
-        data = {"name": str(redditor), "text": text}
-        if flair_template_id is not None:
-            data["flair_template_id"] = flair_template_id
-            url = API_PATH["select_flair"].format(subreddit=self.subreddit)
-        else:
-            data["css_class"] = css_class
-            url = API_PATH["flair"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url, data=data)
+        pass
 
     def update(
         self,
@@ -630,19 +581,10 @@ class SubredditFlairTemplates:
         self.subreddit._reddit.post(url, data=data)
 
     def _clear(self, *, is_link: bool | None = None) -> None:
-        url = API_PATH["flairtemplateclear"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url, data={"flair_type": self.flair_type(is_link=is_link)})
+        pass
 
     def _reorder(self, flair_list: list, *, is_link: bool | None = None) -> None:
-        url = API_PATH["flairtemplatereorder"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.patch(
-            url,
-            params={
-                "flair_type": self.flair_type(is_link=is_link),
-                "subreddit": self.subreddit.display_name,
-            },
-            json=flair_list,
-        )
+        pass
 
     def delete(self, template_id: str) -> None:
         """Remove a flair template provided by ``template_id``.
@@ -655,8 +597,7 @@ class SubredditFlairTemplates:
             subreddit.flair.templates.delete(template_info["id"])
 
         """
-        url = API_PATH["flairtemplatedelete"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url, data={"flair_template_id": template_id})
+        pass
 
     def update(
         self,
@@ -747,10 +688,7 @@ class SubredditModeration:
 
     @staticmethod
     def _handle_only(*, generator_kwargs: dict[str, Any], only: str | None) -> None:
-        if only is not None:
-            if only == "submissions":
-                only = "links"
-            RedditBase._safely_add_arguments(arguments=generator_kwargs, key="params", only=only)
+        pass
 
     @cachedproperty
     def notes(self) -> models.SubredditModNotes:
@@ -768,9 +706,7 @@ class SubredditModeration:
                 print(f"{note.label}: {note.note}")
 
         """
-        from praw.models.mod_notes import SubredditModNotes  # noqa: PLC0415
-
-        return SubredditModNotes(self.subreddit._reddit, subreddit=self.subreddit)
+        pass
 
     @cachedproperty
     def removal_reasons(self) -> SubredditRemovalReasons:
@@ -797,7 +733,7 @@ class SubredditModeration:
             in a :class:`.ClientException`.
 
         """
-        return SubredditRemovalReasons(self.subreddit)
+        pass
 
     @cachedproperty
     def stream(self) -> models.reddit.subreddit.SubredditModerationStream:
@@ -812,7 +748,7 @@ class SubredditModeration:
                 print(f"Mod: {log.mod}, Subreddit: {log.subreddit}")
 
         """
-        return SubredditModerationStream(self.subreddit)
+        pass
 
     def __init__(self, subreddit: models.Subreddit) -> None:
         """Initialize a :class:`.SubredditModeration` instance.
@@ -825,8 +761,7 @@ class SubredditModeration:
 
     def accept_invite(self) -> None:
         """Accept an invitation as a moderator of the community."""
-        url = API_PATH["accept_mod_invite"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url)
+        pass
 
     def edited(
         self, *, only: str | None = None, **generator_kwargs: Any
@@ -847,12 +782,7 @@ class SubredditModeration:
                 print(item)
 
         """
-        self._handle_only(generator_kwargs=generator_kwargs, only=only)
-        return ListingGenerator(
-            self.subreddit._reddit,
-            API_PATH["about_edited"].format(subreddit=self.subreddit),
-            **generator_kwargs,
-        )
+        pass
 
     def log(
         self,
@@ -878,13 +808,7 @@ class SubredditModeration:
                 print(f"Mod: {log.mod}, Subreddit: {log.subreddit}")
 
         """
-        params = {"mod": str(mod) if mod else mod, "type": action}
-        Subreddit._safely_add_arguments(arguments=generator_kwargs, key="params", **params)
-        return ListingGenerator(
-            self.subreddit._reddit,
-            API_PATH["about_log"].format(subreddit=self.subreddit),
-            **generator_kwargs,
-        )
+        pass
 
     def modqueue(
         self, *, only: str | None = None, **generator_kwargs: Any
@@ -905,12 +829,7 @@ class SubredditModeration:
                 print(item)
 
         """
-        self._handle_only(generator_kwargs=generator_kwargs, only=only)
-        return ListingGenerator(
-            self.subreddit._reddit,
-            API_PATH["about_modqueue"].format(subreddit=self.subreddit),
-            **generator_kwargs,
-        )
+        pass
 
     def reports(
         self, *, only: str | None = None, **generator_kwargs: Any
@@ -932,12 +851,7 @@ class SubredditModeration:
                 print(f"Mod Reports: {reported_item.mod_reports}")
 
         """
-        self._handle_only(generator_kwargs=generator_kwargs, only=only)
-        return ListingGenerator(
-            self.subreddit._reddit,
-            API_PATH["about_reports"].format(subreddit=self.subreddit),
-            **generator_kwargs,
-        )
+        pass
 
     def settings(self) -> dict[str, str | int | bool]:
         """Return a dictionary of the :class:`.Subreddit`'s current settings."""
@@ -961,12 +875,7 @@ class SubredditModeration:
                 print(item)
 
         """
-        self._handle_only(generator_kwargs=generator_kwargs, only=only)
-        return ListingGenerator(
-            self.subreddit._reddit,
-            API_PATH["about_spam"].format(subreddit=self.subreddit),
-            **generator_kwargs,
-        )
+        pass
 
     def unmoderated(self, **generator_kwargs: Any) -> Iterator[models.Submission]:
         """Return a :class:`.ListingGenerator` for unmoderated submissions.
@@ -982,11 +891,7 @@ class SubredditModeration:
                 print(item)
 
         """
-        return ListingGenerator(
-            self.subreddit._reddit,
-            API_PATH["about_unmoderated"].format(subreddit=self.subreddit),
-            **generator_kwargs,
-        )
+        pass
 
     def update(self, **settings: str | int | bool) -> dict[str, str | int | bool]:
         """Update the :class:`.Subreddit`'s settings.
@@ -1126,7 +1031,7 @@ class SubredditModerationStream:
                 print(item)
 
         """
-        return stream_generator(self.subreddit.mod.edited, only=only, **stream_options)
+        pass
 
     def log(
         self,
@@ -1150,13 +1055,7 @@ class SubredditModerationStream:
                 print(f"Mod: {log.mod}, Subreddit: {log.subreddit}")
 
         """
-        return stream_generator(
-            self.subreddit.mod.log,
-            attribute_name="id",
-            action=action,
-            mod=mod,
-            **stream_options,
-        )
+        pass
 
     def modmail_conversations(
         self,
@@ -1189,17 +1088,7 @@ class SubredditModerationStream:
                 print(f"From: {message.owner}, To: {message.participant}")
 
         """
-        if self.subreddit == "mod":
-            self.subreddit = self.subreddit._reddit.subreddit("all")
-        return stream_generator(
-            self.subreddit.modmail.conversations,
-            attribute_name="id",
-            exclude_before=True,
-            other_subreddits=other_subreddits,
-            sort=sort,
-            state=state,
-            **stream_options,
-        )
+        pass
 
     def modqueue(
         self, *, only: str | None = None, **stream_options: Any
@@ -1219,7 +1108,7 @@ class SubredditModerationStream:
                 print(item)
 
         """
-        return stream_generator(self.subreddit.mod.modqueue, only=only, **stream_options)
+        pass
 
     def reports(
         self, *, only: str | None = None, **stream_options: Any
@@ -1239,7 +1128,7 @@ class SubredditModerationStream:
                 print(item)
 
         """
-        return stream_generator(self.subreddit.mod.reports, only=only, **stream_options)
+        pass
 
     def spam(self, *, only: str | None = None, **stream_options: Any) -> Iterator[models.Comment | models.Submission]:
         r"""Yield spam :class:`.Comment`\ s and :class:`.Submission`\ s as they become available.
@@ -1257,7 +1146,7 @@ class SubredditModerationStream:
                 print(item)
 
         """
-        return stream_generator(self.subreddit.mod.spam, only=only, **stream_options)
+        pass
 
     def unmoderated(self, **stream_options: Any) -> Iterator[models.Submission]:
         r"""Yield unmoderated :class:`.Submission`\ s as they become available.
@@ -1272,7 +1161,7 @@ class SubredditModerationStream:
                 print(item)
 
         """
-        return stream_generator(self.subreddit.mod.unmoderated, **stream_options)
+        pass
 
 
 class SubredditQuarantine:
@@ -1308,9 +1197,7 @@ class SubredditQuarantine:
             next(subreddit.hot())  # Returns Submission
 
         """
-        data = {"sr_name": self.subreddit}
-        with contextlib.suppress(Redirect):
-            self.subreddit._reddit.post(API_PATH["quarantine_opt_in"], data=data)
+        pass
 
     def opt_out(self) -> None:
         """Remove access to the quarantined subreddit.
@@ -1326,9 +1213,7 @@ class SubredditQuarantine:
             next(subreddit.hot())  # Raises prawcore.Forbidden
 
         """
-        data = {"sr_name": self.subreddit}
-        with contextlib.suppress(Redirect):
-            self.subreddit._reddit.post(API_PATH["quarantine_opt_out"], data=data)
+        pass
 
 
 class SubredditRelationship:
@@ -1392,9 +1277,7 @@ class SubredditRelationship:
         :param redditor: A redditor name or :class:`.Redditor` instance.
 
         """
-        data = {"name": str(redditor), "type": self.relationship}
-        url = API_PATH["unfriend"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url, data=data)
+        pass
 
 
 class SubredditStream:
@@ -1438,7 +1321,7 @@ class SubredditStream:
                 print(comment)
 
         """
-        return stream_generator(self.subreddit.comments, **stream_options)
+        pass
 
     def submissions(self, **stream_options: Any) -> Iterator[models.Submission]:
         r"""Yield new :class:`.Submission`\ s as they become available.
@@ -1461,7 +1344,7 @@ class SubredditStream:
                 print(submission)
 
         """
-        return stream_generator(self.subreddit.new, **stream_options)
+        pass
 
 
 class SubredditStylesheet:
@@ -1506,45 +1389,13 @@ class SubredditStylesheet:
         self.subreddit = subreddit
 
     def _update_structured_styles(self, style_data: dict[str, str | Any]) -> None:
-        url = API_PATH["structured_styles"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.patch(url, data=style_data)
+        pass
 
     def _upload_image(self, *, data: dict[str, str | Any], image_path: str) -> dict[str, Any]:
-        with Path(image_path).open("rb") as image:
-            header = image.read(len(JPEG_HEADER))
-            image.seek(0)
-            data["img_type"] = "jpg" if header == JPEG_HEADER else "png"
-            url = API_PATH["upload_image"].format(subreddit=self.subreddit)
-            response = self.subreddit._reddit.post(url, data=data, files={"file": image})
-            if response["errors"]:
-                error_type = response["errors"][0]
-                error_value = response.get("errors_values", [""])[0]
-                assert error_type in {
-                    "BAD_CSS_NAME",
-                    "IMAGE_ERROR",
-                }, "Please file a bug with PRAW."
-                raise RedditAPIException([[error_type, error_value, None]])
-            return response
+        pass
 
     def _upload_style_asset(self, *, image_path: str, image_type: str) -> str:
-        file = Path(image_path)
-        data = {"imagetype": image_type, "filepath": file.name}
-        data["mimetype"] = "image/jpeg"
-        if image_path.lower().endswith(".png"):
-            data["mimetype"] = "image/png"
-        url = API_PATH["style_asset_lease"].format(subreddit=self.subreddit)
-
-        upload_lease = self.subreddit._reddit.post(url, data=data)["s3UploadLease"]
-        upload_data = {item["name"]: item["value"] for item in upload_lease["fields"]}
-        upload_url = f"https:{upload_lease['action']}"
-
-        with file.open("rb") as image:
-            response = self.subreddit._reddit._core._requestor._http.post(
-                upload_url, data=upload_data, files={"file": image}
-            )
-        response.raise_for_status()
-
-        return f"{upload_url}/{upload_data['key']}"
+        pass
 
     def delete_banner(self) -> None:
         """Remove the current :class:`.Subreddit` (redesign) banner image.
@@ -1558,8 +1409,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.delete_banner()
 
         """
-        data = {"bannerBackgroundImage": ""}
-        self._update_structured_styles(data)
+        pass
 
     def delete_banner_additional_image(self) -> None:
         """Remove the current :class:`.Subreddit` (redesign) banner additional image.
@@ -1574,8 +1424,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.delete_banner_additional_image()
 
         """
-        data = {"bannerPositionedImage": "", "secondaryBannerPositionedImage": ""}
-        self._update_structured_styles(data)
+        pass
 
     def delete_banner_hover_image(self) -> None:
         """Remove the current :class:`.Subreddit` (redesign) banner hover image.
@@ -1589,8 +1438,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.delete_banner_hover_image()
 
         """
-        data = {"secondaryBannerPositionedImage": ""}
-        self._update_structured_styles(data)
+        pass
 
     def delete_header(self) -> None:
         """Remove the current :class:`.Subreddit` header image.
@@ -1604,8 +1452,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.delete_header()
 
         """
-        url = API_PATH["delete_sr_header"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url)
+        pass
 
     def delete_image(self, name: str) -> None:
         """Remove the named image from the :class:`.Subreddit`.
@@ -1619,8 +1466,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.delete_image("smile")
 
         """
-        url = API_PATH["delete_sr_image"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url, data={"img_name": name})
+        pass
 
     def delete_mobile_banner(self) -> None:
         """Remove the current :class:`.Subreddit` (redesign) mobile banner.
@@ -1635,8 +1481,7 @@ class SubredditStylesheet:
             subreddit.stylesheet.delete_banner_hover_image()
 
         """
-        data = {"mobileBannerImage": ""}
-        self._update_structured_styles(data)
+        pass
 
     def delete_mobile_header(self) -> None:
         """Remove the current :class:`.Subreddit` mobile header.
@@ -1650,8 +1495,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.delete_mobile_header()
 
         """
-        url = API_PATH["delete_sr_header"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url)
+        pass
 
     def delete_mobile_icon(self) -> None:
         """Remove the current :class:`.Subreddit` mobile icon.
@@ -1665,8 +1509,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.delete_mobile_icon()
 
         """
-        url = API_PATH["delete_sr_icon"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url)
+        pass
 
     def update(self, stylesheet: str, *, reason: str | None = None) -> None:
         """Update the :class:`.Subreddit`'s stylesheet.
@@ -1710,7 +1553,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.upload(name="smile", image_path="img.png")
 
         """
-        return self._upload_image(data={"name": name, "upload_type": "img"}, image_path=image_path)
+        pass
 
     def upload_banner(self, image_path: str) -> None:
         """Upload an image for the :class:`.Subreddit`'s (redesign) banner image.
@@ -1730,9 +1573,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.upload_banner("banner.png")
 
         """
-        image_type = "bannerBackgroundImage"
-        image_url = self._upload_style_asset(image_path=image_path, image_type=image_type)
-        self._update_structured_styles({image_type: image_url})
+        pass
 
     def upload_banner_additional_image(
         self,
@@ -1760,19 +1601,7 @@ class SubredditStylesheet:
             subreddit.stylesheet.upload_banner_additional_image("banner.png")
 
         """
-        alignment = {}
-        if align is not None:
-            if align not in {"left", "centered", "right"}:
-                msg = "'align' argument must be either 'left', 'centered', or 'right'"
-                raise ValueError(msg)
-            alignment["bannerPositionedImagePosition"] = align
-
-        image_type = "bannerPositionedImage"
-        image_url = self._upload_style_asset(image_path=image_path, image_type=image_type)
-        style_data = {image_type: image_url}
-        if alignment:
-            style_data.update(alignment)
-        self._update_structured_styles(style_data)
+        pass
 
     def upload_banner_hover_image(self, image_path: str) -> None:
         """Upload an image for the :class:`.Subreddit`'s (redesign) additional image.
@@ -1795,9 +1624,7 @@ class SubredditStylesheet:
             subreddit.stylesheet.upload_banner_hover_image("banner.png")
 
         """
-        image_type = "secondaryBannerPositionedImage"
-        image_url = self._upload_style_asset(image_path=image_path, image_type=image_type)
-        self._update_structured_styles({image_type: image_url})
+        pass
 
     def upload_header(self, image_path: str) -> dict[str, str]:
         """Upload an image to be used as the :class:`.Subreddit`'s header image.
@@ -1820,7 +1647,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.upload_header("header.png")
 
         """
-        return self._upload_image(data={"upload_type": "header"}, image_path=image_path)
+        pass
 
     def upload_mobile_banner(self, image_path: str) -> None:
         """Upload an image for the :class:`.Subreddit`'s (redesign) mobile banner.
@@ -1843,9 +1670,7 @@ class SubredditStylesheet:
             actually might be.
 
         """
-        image_type = "mobileBannerImage"
-        image_url = self._upload_style_asset(image_path=image_path, image_type=image_type)
-        self._update_structured_styles({image_type: image_url})
+        pass
 
     def upload_mobile_header(self, image_path: str) -> dict[str, str]:
         """Upload an image to be used as the :class:`.Subreddit`'s mobile header.
@@ -1868,7 +1693,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.upload_mobile_header("header.png")
 
         """
-        return self._upload_image(data={"upload_type": "banner"}, image_path=image_path)
+        pass
 
     def upload_mobile_icon(self, image_path: str) -> dict[str, str]:
         """Upload an image to be used as the :class:`.Subreddit`'s mobile icon.
@@ -1891,7 +1716,7 @@ class SubredditStylesheet:
             reddit.subreddit("test").stylesheet.upload_mobile_icon("icon.png")
 
         """
-        return self._upload_image(data={"upload_type": "icon"}, image_path=image_path)
+        pass
 
 
 class SubredditWiki:
@@ -1963,10 +1788,7 @@ class SubredditWiki:
             )
 
         """
-        name = name.replace(" ", "_").lower()
-        new = WikiPage(self.subreddit._reddit, self.subreddit, name)
-        new.edit(content=content, reason=reason, **other_settings)
-        return new
+        pass
 
     def revisions(
         self, **generator_kwargs: Any
@@ -1984,8 +1806,7 @@ class SubredditWiki:
                 print(item)
 
         """
-        url = API_PATH["wiki_revisions"].format(subreddit=self.subreddit)
-        return WikiPage._revision_generator(generator_kwargs=generator_kwargs, subreddit=self.subreddit, url=url)
+        pass
 
 
 class ContributorRelationship(SubredditRelationship):
@@ -2004,7 +1825,7 @@ class ContributorRelationship(SubredditRelationship):
 
     def leave(self) -> None:
         """Abdicate the contributor position."""
-        self.subreddit._reddit.post(API_PATH["leavecontributor"], data={"id": self.subreddit.fullname})
+        pass
 
 
 class ModeratorRelationship(SubredditRelationship):
@@ -2133,10 +1954,7 @@ class ModeratorRelationship(SubredditRelationship):
             reddit.subreddit("test").moderator.invite("spez", permissions=["posts", "mail"])
 
         """
-        data = self._handle_permissions(other_settings=other_settings, permissions=permissions)
-        data.update({"name": str(redditor), "type": "moderator_invite"})
-        url = API_PATH["friend"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url, data=data)
+        pass
 
     def invited(
         self,
@@ -2168,9 +1986,7 @@ class ModeratorRelationship(SubredditRelationship):
                 print(invited_mod)
 
         """
-        generator_kwargs["params"] = {"username": redditor} if redditor else None
-        url = API_PATH["list_invited_moderator"].format(subreddit=self.subreddit)
-        return ListingGenerator(self.subreddit._reddit, url, **generator_kwargs)
+        pass
 
     def leave(self) -> None:
         """Abdicate the moderator position (use with care).
@@ -2182,7 +1998,7 @@ class ModeratorRelationship(SubredditRelationship):
             reddit.subreddit("test").moderator.leave()
 
         """
-        self.remove(self.subreddit._reddit.config.username or self.subreddit._reddit.user.me())
+        pass
 
     def remove_invite(self, redditor: str | models.Redditor) -> None:
         """Remove the moderator invite for ``redditor``.
@@ -2196,9 +2012,7 @@ class ModeratorRelationship(SubredditRelationship):
             reddit.subreddit("test").moderator.remove_invite("spez")
 
         """
-        data = {"name": str(redditor), "type": "moderator_invite"}
-        url = API_PATH["unfriend"].format(subreddit=self.subreddit)
-        self.subreddit._reddit.post(url, data=data)
+        pass
 
     def update(
         self,
@@ -2256,12 +2070,7 @@ class ModeratorRelationship(SubredditRelationship):
             subreddit.moderator.update_invite("spez", permissions=["flair", "mail"])
 
         """
-        url = API_PATH["setpermissions"].format(subreddit=self.subreddit)
-        data = self._handle_permissions(
-            other_settings={"name": str(redditor), "type": "moderator_invite"},
-            permissions=permissions,
-        )
-        self.subreddit._reddit.post(url, data=data)
+        pass
 
 
 class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBase):
@@ -2422,13 +2231,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
     @staticmethod
     def _parse_xml_response(response: Response) -> None:
         """Parse the XML from a response and raise any errors found."""
-        xml = response.text
-        root = ElementTree.fromstring(xml)
-        tags = [element.tag for element in root]
-        if tags[:4] == ["Code", "Message", "ProposedSize", "MaxSizeAllowed"]:
-            # Returned if image is too big
-            _code, _message, actual, maximum_size = (element.text for element in root[:4])
-            raise TooLargeMediaException(actual=int(actual), maximum_size=int(maximum_size))
+        pass
 
     @staticmethod
     def _subreddit_list(
@@ -2436,30 +2239,15 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
         other_subreddits: list[str | models.Subreddit],
         subreddit: models.Subreddit,
     ) -> str:
-        if other_subreddits:
-            return ",".join([str(subreddit)] + [str(x) for x in other_subreddits])
-        return str(subreddit)
+        pass
 
     @staticmethod
     def _validate_gallery(images: list[dict[str, str]]) -> None:
-        for image in images:
-            image_path = image.get("image_path", "")
-            if image_path:
-                if not Path(image_path).is_file():
-                    msg = f"{image_path!r} is not a valid image path."
-                    raise TypeError(msg)
-            else:
-                msg = "'image_path' is required."
-                raise TypeError(msg)
-            if not len(image.get("caption", "")) <= Subreddit.MAX_CAPTION_LENGTH:
-                msg = "Caption must be 180 characters or less."
-                raise TypeError(msg)
+        pass
 
     @staticmethod
     def _validate_inline_media(inline_media: models.InlineMedia) -> None:
-        if not Path(inline_media.path).is_file():
-            msg = f"{inline_media.path!r} is not a valid file path."
-            raise ValueError(msg)
+        pass
 
     @cachedproperty
     def banned(self) -> models.reddit.subreddit.SubredditRelationship:
@@ -2479,7 +2267,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
                 print(f"{ban}: {ban.note}")
 
         """
-        return SubredditRelationship(self, "banned")
+        pass
 
     @cachedproperty
     def collections(self) -> models.reddit.collections.SubredditCollections:
@@ -2504,7 +2292,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             )
 
         """
-        return self._subreddit_collections_class(self._reddit, self)
+        pass
 
     @cachedproperty
     def contributor(self) -> models.reddit.subreddit.ContributorRelationship:
@@ -2519,7 +2307,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             reddit.subreddit("test").contributor.add("spez")
 
         """
-        return ContributorRelationship(self, "contributor")
+        pass
 
     @cachedproperty
     def emoji(self) -> SubredditEmoji:
@@ -2544,7 +2332,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             :class:`.ClientException`.
 
         """
-        return SubredditEmoji(self)
+        pass
 
     @cachedproperty
     def filters(self) -> models.reddit.subreddit.SubredditFilters:
@@ -2557,7 +2345,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             reddit.subreddit("all").filters.add("test")
 
         """
-        return SubredditFilters(self)
+        pass
 
     @cachedproperty
     def flair(self) -> models.reddit.subreddit.SubredditFlair:
@@ -2580,7 +2368,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
                 print(template)
 
         """
-        return SubredditFlair(self)
+        pass
 
     @cachedproperty
     def mod(self) -> SubredditModeration:
@@ -2593,7 +2381,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             reddit.subreddit("test").mod.accept_invite()
 
         """
-        return SubredditModeration(self)
+        pass
 
     @cachedproperty
     def moderator(self) -> models.reddit.subreddit.ModeratorRelationship:
@@ -2613,7 +2401,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
                 print(f"{moderator}: {moderator.mod_permissions}")
 
         """
-        return ModeratorRelationship(self, "moderator")
+        pass
 
     @cachedproperty
     def modmail(self) -> models.reddit.subreddit.Modmail:
@@ -2627,7 +2415,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             reddit.subreddit("test").modmail.create(subject="test", body="hello", recipient="spez")
 
         """
-        return Modmail(self)
+        pass
 
     @cachedproperty
     def muted(self) -> models.reddit.subreddit.SubredditRelationship:
@@ -2641,7 +2429,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
                 print(f"{mute}: {mute.date}")
 
         """
-        return SubredditRelationship(self, "muted")
+        pass
 
     @cachedproperty
     def quaran(self) -> models.reddit.subreddit.SubredditQuarantine:
@@ -2658,7 +2446,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             reddit.subreddit("test").quaran.opt_in()
 
         """
-        return SubredditQuarantine(self)
+        pass
 
     @cachedproperty
     def rules(self) -> SubredditRules:
@@ -2683,7 +2471,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             )
 
         """
-        return SubredditRules(self)
+        pass
 
     @cachedproperty
     def stream(self) -> models.reddit.subreddit.SubredditStream:
@@ -2706,7 +2494,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
                 print(submission)
 
         """
-        return SubredditStream(self)
+        pass
 
     @cachedproperty
     def stylesheet(self) -> models.reddit.subreddit.SubredditStylesheet:
@@ -2723,7 +2511,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             subreddit.stylesheet.update(stylesheet.stylesheet)
 
         """
-        return SubredditStylesheet(self)
+        pass
 
     @cachedproperty
     def widgets(self) -> models.SubredditWidgets:
@@ -2745,7 +2533,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             print(reddit.subreddit("test").widgets.id_card)
 
         """
-        return SubredditWidgets(self)
+        pass
 
     @cachedproperty
     def wiki(self) -> models.reddit.subreddit.SubredditWiki:
@@ -2766,12 +2554,12 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             print(wikipage.content_md)
 
         """
-        return SubredditWiki(self)
+        pass
 
     @property
     def _kind(self) -> str:
         """Return the class's kind."""
-        return self._reddit.config.kinds["subreddit"]
+        pass
 
     def __init__(
         self,
@@ -2810,8 +2598,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
         :returns: A dict in ``richtext_json`` format.
 
         """
-        text_data = {"output_mode": "rtjson", "markdown_text": markdown_text}
-        return self._reddit.post(API_PATH["convert_rte_body"], data=text_data)["output"]
+        pass
 
     def _fetch(self) -> None:
         data = self._fetch_data()
@@ -2824,8 +2611,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
         return "subreddit_about", {"subreddit": self}, None
 
     def _read_and_post_media(self, file: Path, upload_url: str, upload_data: dict[str, Any]) -> Response:
-        with file.open("rb") as media:
-            return self._reddit._core._requestor._http.post(upload_url, data=upload_data, files={"file": media})
+        pass
 
     def _submit_media(
         self, *, data: dict[Any, Any], timeout: int, without_websockets: bool
@@ -2836,35 +2622,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
         posts.
 
         """
-        response = self._reddit.post(API_PATH["submit"], data=data)
-        websocket_url = response["json"]["data"]["websocket_url"]
-        connection = None
-        if websocket_url is not None and not without_websockets:
-            try:
-                connection = websocket.create_connection(websocket_url, timeout=timeout)
-            except (
-                OSError,
-                websocket.WebSocketException,
-                BlockingIOError,
-            ):
-                msg = "Error establishing websocket connection."
-                raise WebSocketException(msg) from None
-
-        if connection is None:
-            return None
-
-        try:
-            ws_update = loads(connection.recv())
-            connection.close()
-        except (OSError, websocket.WebSocketException, BlockingIOError):
-            msg = "Websocket error. Check your media file. Your post may still have been created."
-            raise WebSocketException(
-                msg,
-            ) from None
-        if ws_update.get("type") == "failed":
-            raise MediaPostFailed
-        url = ws_update["payload"]["redirect"]
-        return self._reddit.submission(url=url)
+        pass
 
     def _upload_inline_media(self, inline_media: models.InlineMedia) -> models.InlineMedia:
         """Upload media for use in self posts and return ``inline_media``.
@@ -2872,9 +2630,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
         :param inline_media: An :class:`.InlineMedia` object to validate and upload.
 
         """
-        self._validate_inline_media(inline_media)
-        inline_media.media_id = self._upload_media(media_path=inline_media.path, upload_type="selfpost")
-        return inline_media
+        pass
 
     def _upload_media(
         self,
@@ -2895,48 +2651,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
         :returns: The link to the uploaded media.
 
         """
-        if media_path is None:
-            # if we're uploading without a media path, assume we're uploading a PRAW logo
-            # this default is commonly used when ``video_poster_url`` is not provided in ``submit_video``
-            module_path = Path(__file__).absolute()
-            logo_path = module_path.parent.parent.parent / "images" / "PRAW logo.png"
-            file = Path(logo_path)
-        else:
-            file = Path(media_path)
-
-        file_name = file.name.lower()
-        file_extension = file_name.rpartition(".")[2]
-        mime_type = {
-            "png": "image/png",
-            "mov": "video/quicktime",
-            "mp4": "video/mp4",
-            "jpg": "image/jpeg",
-            "jpeg": "image/jpeg",
-            "gif": "image/gif",
-        }.get(file_extension, "image/jpeg")  # default to JPEG
-        if expected_mime_prefix is not None and mime_type.partition("/")[0] != expected_mime_prefix:
-            msg = f"Expected a mimetype starting with {expected_mime_prefix!r} but got mimetype {mime_type!r} (from file extension {file_extension!r})."
-            raise ClientException(msg)
-        img_data = {"filepath": file_name, "mimetype": mime_type}
-
-        url = API_PATH["media_asset"]
-        # until we learn otherwise, assume this request always succeeds
-        upload_response = self._reddit.post(url, data=img_data)
-        upload_lease = upload_response["args"]
-        upload_url = f"https:{upload_lease['action']}"
-        upload_data = {item["name"]: item["value"] for item in upload_lease["fields"]}
-
-        response = self._read_and_post_media(file, upload_url, upload_data)
-        if not response.ok:
-            self._parse_xml_response(response)
-        try:
-            response.raise_for_status()
-        except HTTPError as err:
-            raise ServerError(response=err.response) from None
-
-        if upload_type == "link":
-            return f"{upload_url}/{upload_data['key']}"
-        return upload_response["asset"]["asset_id"]
+        pass
 
     def post_requirements(self) -> dict[str, str | int | bool]:
         """Get the post requirements for a subreddit.
@@ -2971,7 +2686,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             print(reddit.subreddit("test").post_requirements)
 
         """
-        return self._reddit.get(API_PATH["post_requirements"].format(subreddit=str(self)))
+        pass
 
     def search(
         self,
@@ -3032,12 +2747,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             reddit.subreddit("test").sticky()
 
         """
-        url = API_PATH["about_sticky"].format(subreddit=self)
-        try:
-            self._reddit.get(url, params={"num": number})
-        except Redirect as redirect:
-            path = redirect.path
-        return self._submission_class(self._reddit, url=urljoin(self._reddit.config.reddit_url, path))
+        pass
 
     def submit(
         self,
@@ -3153,50 +2863,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             - :meth:`~.Subreddit.submit_video` to submit videos and videogifs
 
         """
-        # link posts can now include selftext (no longer exclusive)
-        # test for empty string in selftext for title-only submissions
-        if not url and not (bool(selftext) or selftext == ""):  # noqa: PLC1901
-            msg = "Either 'selftext' and/or 'url' must be provided."
-            raise TypeError(msg)
-
-        data = {
-            "sr": str(self),
-            "resubmit": bool(resubmit),
-            "sendreplies": bool(send_replies),
-            "title": title,
-            "nsfw": bool(nsfw),
-            "spoiler": bool(spoiler),
-            "validate_on_submit": True,
-        }
-        for key, value in (
-            ("flair_id", flair_id),
-            ("flair_text", flair_text),
-            ("collection_id", collection_id),
-            ("discussion_type", discussion_type),
-            ("draft_id", draft_id),
-        ):
-            if value is not None:
-                data[key] = value
-        if url is not None:
-            data.update(kind="link", url=url)
-            if inline_media:
-                msg = "As of 2025-05-07, `inline_media` is not supported for link post selftext. Only Markdown text can be added to non-self posts."
-                raise TypeError(msg)
-            # we can ignore an empty string for selftext here b/c body text is optional for link posts
-            if selftext:
-                data.update(text=selftext)
-        elif selftext is not None:
-            data.update(kind="self")
-            if inline_media:
-                body = selftext.format(**{
-                    placeholder: self._upload_inline_media(media) for placeholder, media in inline_media.items()
-                })
-                converted = self._convert_to_fancypants(body)
-                data.update(richtext_json=dumps(converted))
-            else:
-                data.update(text=selftext)
-
-        return self._reddit.post(API_PATH["submit"], data=data)
+        pass
 
     def submit_gallery(
         self,
@@ -3269,41 +2936,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             - :meth:`~.Subreddit.submit_video` to submit videos and videogifs
 
         """
-        self._validate_gallery(images)
-        data = {
-            "api_type": "json",
-            "items": [],
-            "nsfw": bool(nsfw),
-            "sendreplies": bool(send_replies),
-            "show_error_list": True,
-            "spoiler": bool(spoiler),
-            "sr": str(self),
-            "title": title,
-            "validate_on_submit": True,
-        }
-        for key, value in (
-            ("flair_id", flair_id),
-            ("flair_text", flair_text),
-            ("collection_id", collection_id),
-            ("discussion_type", discussion_type),
-            ("text", selftext),
-        ):
-            if value is not None:
-                data[key] = value
-        for image in images:
-            data["items"].append({
-                "caption": image.get("caption", ""),
-                "outbound_url": image.get("outbound_url", ""),
-                "media_id": self._upload_media(
-                    expected_mime_prefix="image",
-                    media_path=image["image_path"],
-                    upload_type="gallery",
-                ),
-            })
-        response = self._reddit.request(json=data, method="POST", path=API_PATH["submit_gallery_post"])["json"]
-        if response["errors"]:
-            raise RedditAPIException(response["errors"])
-        return self._reddit.submission(url=response["data"]["url"])
+        pass
 
     def submit_image(
         self,
@@ -3385,28 +3018,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             - :meth:`~.Subreddit.submit_video` to submit videos and videogifs
 
         """
-        data = {
-            "sr": str(self),
-            "resubmit": bool(resubmit),
-            "sendreplies": bool(send_replies),
-            "title": title,
-            "nsfw": bool(nsfw),
-            "spoiler": bool(spoiler),
-            "validate_on_submit": True,
-        }
-        for key, value in (
-            ("flair_id", flair_id),
-            ("flair_text", flair_text),
-            ("collection_id", collection_id),
-            ("discussion_type", discussion_type),
-            ("text", selftext),
-        ):
-            if value is not None:
-                data[key] = value
-
-        image_url = self._upload_media(expected_mime_prefix="image", media_path=image_path)
-        data.update(kind="image", url=image_url)
-        return self._submit_media(data=data, timeout=timeout, without_websockets=without_websockets)
+        pass
 
     def submit_poll(
         self,
@@ -3468,28 +3080,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             - :meth:`~.Subreddit.submit_video` to submit videos and videogifs
 
         """
-        data = {
-            "sr": str(self),
-            "text": selftext,
-            "options": options,
-            "duration": duration,
-            "resubmit": bool(resubmit),
-            "sendreplies": bool(send_replies),
-            "title": title,
-            "nsfw": bool(nsfw),
-            "spoiler": bool(spoiler),
-            "validate_on_submit": True,
-        }
-        for key, value in (
-            ("flair_id", flair_id),
-            ("flair_text", flair_text),
-            ("collection_id", collection_id),
-            ("discussion_type", discussion_type),
-        ):
-            if value is not None:
-                data[key] = value
-
-        return self._reddit.post(API_PATH["submit_poll_post"], json=data)
+        pass
 
     def submit_video(
         self,
@@ -3578,33 +3169,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             - :meth:`~.Subreddit.submit_poll` to submit polls
 
         """
-        data = {
-            "sr": str(self),
-            "resubmit": bool(resubmit),
-            "sendreplies": bool(send_replies),
-            "title": title,
-            "nsfw": bool(nsfw),
-            "spoiler": bool(spoiler),
-            "validate_on_submit": True,
-        }
-        for key, value in (
-            ("flair_id", flair_id),
-            ("flair_text", flair_text),
-            ("collection_id", collection_id),
-            ("discussion_type", discussion_type),
-            ("text", selftext),
-        ):
-            if value is not None:
-                data[key] = value
-
-        video_url = self._upload_media(expected_mime_prefix="video", media_path=video_path)
-        data.update(
-            kind="videogif" if videogif else "video",
-            url=video_url,
-            # if thumbnail_path is None, it uploads the PRAW logo
-            video_poster_url=self._upload_media(media_path=thumbnail_path),
-        )
-        return self._submit_media(data=data, timeout=timeout, without_websockets=without_websockets)
+        pass
 
     def subscribe(self, *, other_subreddits: list[models.Subreddit] | None = None) -> None:
         """Subscribe to the subreddit.
@@ -3619,12 +3184,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             reddit.subreddit("test").subscribe()
 
         """
-        data = {
-            "action": "sub",
-            "skip_inital_defaults": True,
-            "sr_name": self._subreddit_list(other_subreddits=other_subreddits, subreddit=self),
-        }
-        self._reddit.post(API_PATH["subscribe"], data=data)
+        pass
 
     def traffic(self) -> dict[str, list[list[int]]]:
         """Return a dictionary of the :class:`.Subreddit`'s traffic statistics.
@@ -3652,7 +3212,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             stats = reddit.subreddit("test").traffic()
 
         """
-        return self._reddit.get(API_PATH["about_traffic"].format(subreddit=self))
+        pass
 
     def unsubscribe(self, *, other_subreddits: list[models.Subreddit] | None = None) -> None:
         """Unsubscribe from the subreddit.
@@ -3667,11 +3227,7 @@ class Subreddit(MessageableMixin, SubredditListingMixin, FullnameMixin, RedditBa
             reddit.subreddit("test").unsubscribe()
 
         """
-        data = {
-            "action": "unsub",
-            "sr_name": self._subreddit_list(other_subreddits=other_subreddits, subreddit=self),
-        }
-        self._reddit.post(API_PATH["subscribe"], data=data)
+        pass
 
 
 WidgetEncoder._subreddit_class = Subreddit
@@ -3759,7 +3315,7 @@ class SubredditLinkFlairTemplates(SubredditFlairTemplates):
             reddit.subreddit("test").flair.link_templates.clear()
 
         """
-        self._clear(is_link=True)
+        pass
 
     def reorder(self, flair_list: list[str]) -> None:
         """Reorder a list of flairs.
@@ -3775,7 +3331,7 @@ class SubredditLinkFlairTemplates(SubredditFlairTemplates):
             subreddit.flair.link_templates.reorder(list(reversed(flairs)))
 
         """
-        self._reorder(flair_list, is_link=True)
+        pass
 
     def user_selectable(
         self,
@@ -3790,8 +3346,7 @@ class SubredditLinkFlairTemplates(SubredditFlairTemplates):
                 print(template)
 
         """
-        url = API_PATH["flairselector"].format(subreddit=self.subreddit)
-        yield from self.subreddit._reddit.post(url, data={"is_newlink": True})["choices"]
+        pass
 
 
 class SubredditRedditorFlairTemplates(SubredditFlairTemplates):
@@ -3877,7 +3432,7 @@ class SubredditRedditorFlairTemplates(SubredditFlairTemplates):
             reddit.subreddit("test").flair.templates.clear()
 
         """
-        self._clear(is_link=False)
+        pass
 
     def reorder(self, flair_list: list[str]) -> None:
         """Reorder a list of flairs.
@@ -3894,4 +3449,4 @@ class SubredditRedditorFlairTemplates(SubredditFlairTemplates):
             subreddit.flair.templates.reorder(list(reversed(flairs)))
 
         """
-        self._reorder(flair_list, is_link=False)
+        pass

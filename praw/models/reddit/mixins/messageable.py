@@ -55,11 +55,4 @@ class MessageableMixin:
             reddit.subreddit("test").message(subject="TEST", message="test PM from PRAW")
 
         """
-        data = {
-            "subject": subject,
-            "text": message,
-            "to": f"{getattr(self.__class__, 'MESSAGE_PREFIX', '')}{self}",
-        }
-        if from_subreddit:
-            data["from_sr"] = str(from_subreddit)
-        self._reddit.post(API_PATH["compose"], data=data)
+        pass

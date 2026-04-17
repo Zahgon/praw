@@ -62,7 +62,7 @@ class Rule(RedditBase):
             )
 
         """
-        return RuleModeration(self)
+        pass
 
     def __getattribute__(self, attribute: str) -> Any:
         """Get the value of an attribute."""
@@ -134,11 +134,7 @@ class RuleModeration:
             reddit.subreddit("test").rules["No spam"].mod.delete()
 
         """
-        data = {
-            "r": str(self.rule.subreddit),
-            "short_name": self.rule.short_name,
-        }
-        self.rule._reddit.post(API_PATH["remove_subreddit_rule"], data=data)
+        pass
 
     def update(
         self,
@@ -215,10 +211,7 @@ class SubredditRules:
         :returns: A list of instances of :class:`.Rule`.
 
         """
-        rule_list = self._reddit.get(API_PATH["rules"].format(subreddit=self.subreddit))
-        for rule in rule_list:
-            rule.subreddit = self.subreddit
-        return rule_list
+        pass
 
     @cachedproperty
     def mod(self) -> SubredditRulesModeration:
@@ -244,7 +237,7 @@ class SubredditRules:
             new_rule_list = subreddit.rules.mod.reorder(new_rules)
 
         """
-        return SubredditRulesModeration(self)
+        pass
 
     def __getitem__(self, short_name: SupportsIndex) -> models.Rule:
         """Return the :class:`.Rule` for the subreddit with short_name ``short_name``.
@@ -411,12 +404,4 @@ class SubredditRulesModeration:
             new_rule_list = subreddit.rules.mod.reorder(new_rules)
 
         """
-        order_string = quote(",".join([rule.short_name for rule in rule_list]), safe=",")
-        data = {
-            "r": str(self.subreddit_rules.subreddit),
-            "new_rule_order": order_string,
-        }
-        response = self.subreddit_rules._reddit.post(API_PATH["reorder_subreddit_rules"], data=data)
-        for rule in response:
-            rule.subreddit = self.subreddit_rules.subreddit
-        return response
+        pass

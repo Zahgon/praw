@@ -122,45 +122,7 @@ def stream_generator(
             print(comment)
 
     """
-    before_attribute = continue_after_id
-    exponential_counter = ExponentialCounter(max_counter=16)
-    seen_attributes = BoundedSet(301)
-    without_before_counter = 0
-    responses_without_new = 0
-    valid_pause_after = pause_after is not None
-    while True:
-        found = False
-        newest_attribute = None
-        limit = 100
-        if before_attribute is None:
-            limit -= without_before_counter
-            without_before_counter = (without_before_counter + 1) % 30
-        if not exclude_before:
-            function_kwargs["params"] = {"before": before_attribute}
-        for item in reversed(list(function(limit=limit, **function_kwargs))):
-            attribute = getattr(item, attribute_name)
-            if attribute in seen_attributes:
-                continue
-            found = True
-            seen_attributes.add(attribute)
-            newest_attribute = attribute
-            if not skip_existing:
-                yield item
-        before_attribute = newest_attribute
-        skip_existing = False
-        if valid_pause_after and pause_after < 0:
-            yield None
-        elif found:
-            exponential_counter.reset()
-            responses_without_new = 0
-        else:
-            responses_without_new += 1
-            if valid_pause_after and responses_without_new > pause_after:
-                exponential_counter.reset()
-                responses_without_new = 0
-                yield None
-            else:
-                time.sleep(exponential_counter.counter())
+    pass
 
 
 class BoundedSet:
@@ -210,11 +172,8 @@ class ExponentialCounter:
 
     def counter(self) -> int | float:
         """Increment the counter and return the current value with jitter."""
-        max_jitter = self._base / 16.0
-        value = self._base + random.random() * max_jitter - max_jitter / 2  # noqa: S311
-        self._base = min(self._base * 2, self._max)
-        return value
+        pass
 
     def reset(self) -> None:
         """Reset the counter to 1."""
-        self._base = 1
+        pass

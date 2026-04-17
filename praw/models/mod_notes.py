@@ -40,38 +40,15 @@ class BaseModNotes:
         subreddit: Subreddit | str,
         **generator_kwargs: Any,
     ) -> ListingGenerator:
-        PRAWBase._safely_add_arguments(
-            arguments=generator_kwargs,
-            key="params",
-            subreddit=subreddit,
-            user=redditor,
-        )
-        return ListingGenerator(self._reddit, API_PATH["mod_notes"], **generator_kwargs)
+        pass
 
     def _bulk_generator(
         self, redditors: list[Redditor | str], subreddits: list[Subreddit | str]
     ) -> Iterator[models.ModNote]:
-        subreddits_iter = iter(subreddits)
-        redditors_iter = iter(redditors)
-        while True:
-            subreddits_chunk = list(islice(subreddits_iter, 500))
-            users_chunk = list(islice(redditors_iter, 500))
-            if not any([subreddits_chunk, users_chunk]):
-                break
-            params = {
-                "subreddits": ",".join(map(str, subreddits_chunk)),
-                "users": ",".join(map(str, users_chunk)),
-            }
-            response = self._reddit.get(API_PATH["mod_notes_bulk"], params=params)
-            for note_dict in response["mod_notes"]:
-                yield self._reddit._objector.objectify(data=note_dict)
+        pass
 
     def _ensure_attribute(self, error_message: str, **attributes: Any) -> Any:
-        attribute, value_ = attributes.popitem()
-        value = value_ or getattr(self, attribute, None)
-        if value is None:
-            raise TypeError(error_message)
-        return value
+        pass
 
     def _notes(
         self,
@@ -81,12 +58,7 @@ class BaseModNotes:
         subreddits: list[Subreddit | str],
         **generator_kwargs: Any,
     ) -> Iterator[models.ModNote]:
-        if all_notes:
-            for subreddit in subreddits:
-                for redditor in redditors:
-                    yield from self._all_generator(redditor, subreddit, **generator_kwargs)
-        else:
-            yield from self._bulk_generator(redditors, subreddits)
+        pass
 
     def create(
         self,
@@ -146,40 +118,7 @@ class BaseModNotes:
             )
 
         """
-        reddit_id = None
-        if thing:
-            if isinstance(thing, str):
-                reddit_id = thing
-                # this is to minimize the number of requests
-                if not (getattr(self, "redditor", redditor) and getattr(self, "subreddit", subreddit)):
-                    # only fetch if we are missing either redditor or subreddit
-                    thing = next(self._reddit.info(fullnames=[thing]))
-            else:
-                reddit_id = thing.fullname
-            redditor = getattr(self, "redditor", redditor) or thing.author
-            subreddit = getattr(self, "subreddit", subreddit) or thing.subreddit
-        redditor = self._ensure_attribute(
-            "Either the 'redditor' or 'thing' parameters must be provided or this"
-            " method must be called from a Redditor instance (e.g., 'redditor.notes').",
-            redditor=redditor,
-        )
-        subreddit = self._ensure_attribute(
-            "Either the 'subreddit' or 'thing' parameters must be provided or this"
-            " method must be called from a Subreddit instance (e.g.,"
-            " 'subreddit.mod.notes').",
-            subreddit=subreddit,
-        )
-        data = {
-            "user": str(redditor),
-            "subreddit": str(subreddit),
-            "note": note,
-        }
-        if label:
-            data["label"] = label
-        if reddit_id:
-            data["reddit_id"] = reddit_id
-        data.update(other_settings)
-        return self._reddit.post(API_PATH["mod_notes"], data=data)
+        pass
 
     def delete(
         self,
@@ -247,29 +186,7 @@ class BaseModNotes:
             reddit.notes.delete(delete_all=True, subreddit="test", redditor="spez")
 
         """
-        redditor = self._ensure_attribute(
-            "Either the 'redditor' parameter must be provided or this method must be"
-            " called from a Redditor instance (e.g., 'redditor.notes').",
-            redditor=redditor,
-        )
-        subreddit = self._ensure_attribute(
-            "Either the 'subreddit' parameter must be provided or this method must be"
-            " called from a Subreddit instance (e.g., 'subreddit.mod.notes').",
-            subreddit=subreddit,
-        )
-        if not delete_all and note_id is None:
-            msg = "Either 'note_id' or 'delete_all' must be provided."
-            raise TypeError(msg)
-        if delete_all:
-            for note in self._notes(all_notes=True, redditors=[redditor], subreddits=[subreddit]):
-                note.delete()
-        else:
-            params = {
-                "user": str(redditor),
-                "subreddit": str(subreddit),
-                "note_id": note_id,
-            }
-            self._reddit.delete(API_PATH["mod_notes"], params=params)
+        pass
 
 
 class RedditModNotes(BaseModNotes):
@@ -484,19 +401,7 @@ class RedditModNotes(BaseModNotes):
                 print(f"{note.label}: {note.note}")
 
         """
-        subreddits = []
-        redditors = []
-        for thing in things:
-            subreddits.append(thing.subreddit)
-            redditors.append(thing.author)
-        if all_notes is None:
-            all_notes = len(things) == 1
-        return self._notes(
-            all_notes=all_notes,
-            redditors=redditors,
-            subreddits=subreddits,
-            **generator_kwargs,
-        )
+        pass
 
 
 class RedditorModNotes(BaseModNotes):
@@ -582,17 +487,7 @@ class RedditorModNotes(BaseModNotes):
                 print(f"{note.label}: {note.note}")
 
         """
-        if len(subreddits) == 0:
-            msg = "At least 1 subreddit must be provided."
-            raise ValueError(msg)
-        if all_notes is None:
-            all_notes = len(subreddits) == 1
-        return self._notes(
-            all_notes=all_notes,
-            redditors=[self.redditor] * len(subreddits),
-            subreddits=list(subreddits),
-            **generator_kwargs,
-        )
+        pass
 
 
 class SubredditModNotes(BaseModNotes):
@@ -678,14 +573,4 @@ class SubredditModNotes(BaseModNotes):
                 print(f"{note.label}: {note.note}")
 
         """
-        if len(redditors) == 0:
-            msg = "At least 1 redditor must be provided."
-            raise ValueError(msg)
-        if all_notes is None:
-            all_notes = len(redditors) == 1
-        return self._notes(
-            all_notes=all_notes,
-            redditors=list(redditors),
-            subreddits=[self.subreddit] * len(redditors),
-            **generator_kwargs,
-        )
+        pass

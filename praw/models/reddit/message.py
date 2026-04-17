@@ -72,18 +72,16 @@ class Message(InboxableMixin, ReplyableMixin, FullnameMixin, RedditBase):
     @property
     def _kind(self) -> str:
         """Return the class's kind."""
-        return self._reddit.config.kinds["message"]
+        pass
 
     @property
     def parent(self) -> models.Message | None:
         """Return the parent of the message if it exists."""
-        if not self._parent and self.parent_id:
-            self._parent = self._reddit.inbox.message(self.parent_id.split("_")[1])
-        return self._parent
+        pass
 
     @parent.setter
     def parent(self, value: models.Message | None) -> None:
-        self._parent = value
+        pass
 
     def __init__(self, reddit: praw.Reddit, _data: dict[str, Any]) -> None:
         """Initialize a :class:`.Message` instance."""
@@ -108,7 +106,7 @@ class Message(InboxableMixin, ReplyableMixin, FullnameMixin, RedditBase):
             next(reddit.inbox.all()).delete()
 
         """
-        self._reddit.post(API_PATH["delete_message"], data={"id": self.fullname})
+        pass
 
 
 class SubredditMessage(Message):

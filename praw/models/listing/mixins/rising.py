@@ -31,4 +31,4 @@ class RisingListingMixin(PRAWBase):
                 print(submission.title)
 
         """
-        return ListingGenerator(self._reddit, urljoin(self._path, "rising"), **generator_kwargs)
+        pass

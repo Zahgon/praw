@@ -42,7 +42,7 @@ class FlairListing(Listing):
     @property
     def after(self) -> Any | None:
         """Return the next attribute or ``None``."""
-        return getattr(self, "next", None)
+        pass
 
 
 class ModNoteListing(Listing):
@@ -54,9 +54,7 @@ class ModNoteListing(Listing):
     @property
     def after(self) -> Any | None:
         """Return the next attribute or None."""
-        if not getattr(self, "has_next_page", True):
-            return None
-        return getattr(self, "end_cursor", None)
+        pass
 
 
 class ModeratorListing(Listing):
@@ -76,7 +74,4 @@ class ModmailConversationsListing(Listing):
     @property
     def after(self) -> str | None:
         """Return the next attribute or ``None``."""
-        try:
-            return self.conversations[-1].id
-        except IndexError:
-            return None
+        pass

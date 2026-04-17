@@ -91,18 +91,17 @@ class Comment(InboxableMixin, UserContentMixin, FullnameMixin, RedditBase):
             comment.mod.approve()
 
         """
-        return CommentModeration(self)
+        pass
 
     @property
     def _kind(self) -> str:
         """Return the class's kind."""
-        return self._reddit.config.kinds["comment"]
+        pass
 
     @property
     def is_root(self) -> bool:
         """Return ``True`` when the comment is a top-level comment."""
-        parent_type = self.parent_id.split("_", 1)[0]
-        return parent_type == self._reddit.config.kinds["submission"]
+        pass
 
     @property
     def replies(self) -> CommentForest:
@@ -127,24 +126,17 @@ class Comment(InboxableMixin, UserContentMixin, FullnameMixin, RedditBase):
             ``"controversial"``, ``"new"``, ``"old"``, ``"q&a"``, and ``"top"``.
 
         """
-        if isinstance(self._replies, list):
-            self._replies = CommentForest(self.submission, self._replies)
-        return self._replies
+        pass
 
     @property
     def submission(self) -> models.Submission:
         """Return the :class:`.Submission` object this comment belongs to."""
-        if not self._submission:  # Comment not from submission
-            self._submission = self._reddit.submission(self._extract_submission_id())
-        return self._submission
+        pass
 
     @submission.setter
     def submission(self, submission: models.Submission) -> None:
         """Update the :class:`.Submission` associated with the :class:`.Comment`."""
-        submission._comments_by_id[self.fullname] = self
-        self._submission = submission
-        for reply in getattr(self, "replies", []):
-            reply.submission = submission
+        pass
 
     def __init__(
         self,
@@ -184,9 +176,7 @@ class Comment(InboxableMixin, UserContentMixin, FullnameMixin, RedditBase):
         super().__setattr__(attribute, value)
 
     def _extract_submission_id(self) -> str:
-        if "context" in self.__dict__:
-            return self.context.rsplit("/", 4)[1]
-        return self.link_id.split("_", 1)[1]
+        pass
 
     def _fetch(self) -> None:
         data = self._fetch_data()
@@ -255,16 +245,7 @@ class Comment(InboxableMixin, UserContentMixin, FullnameMixin, RedditBase):
         to :meth:`.refresh` it would make at least 31 network requests.
 
         """
-        if self.parent_id == self.submission.fullname:
-            return self.submission
-
-        if self.parent_id in self.submission._comments_by_id:
-            # The Comment already exists, so simply return it
-            return self.submission._comments_by_id[self.parent_id]
-
-        parent = Comment(self._reddit, self.parent_id.split("_", 1)[1])
-        parent._submission = self.submission
-        return parent
+        pass
 
     def refresh(self) -> Comment:
         """Refresh the comment's attributes.
@@ -280,40 +261,7 @@ class Comment(InboxableMixin, UserContentMixin, FullnameMixin, RedditBase):
             comment.refresh()
 
         """
-        if "context" in self.__dict__:  # Using hasattr triggers a fetch
-            comment_path = self.context.split("?", 1)[0]
-        else:
-            path = API_PATH["submission"].format(id=self.submission.id)
-            comment_path = f"{path}_/{self.id}"
-
-        # The context limit appears to be 8, but let's ask for more anyway.
-        params = {"context": 100}
-        if "reply_limit" in self.__dict__:
-            params["limit"] = self.reply_limit
-        if "reply_sort" in self.__dict__:
-            params["sort"] = self.reply_sort
-        comment_list = self._reddit.get(comment_path, params=params)[1].children
-        if not comment_list:
-            raise ClientException(self.MISSING_COMMENT_MESSAGE)
-
-        # With context, the comment may be nested so we have to find it
-        comment = None
-        queue = comment_list[:]
-        while queue and (comment is None or comment.id != self.id):
-            comment = queue.pop()
-            if isinstance(comment, Comment):
-                queue.extend(comment._replies)
-
-        if comment.id != self.id:
-            raise ClientException(self.MISSING_COMMENT_MESSAGE)
-
-        if self._submission is not None:
-            del comment.__dict__["_submission"]  # Don't replace if set
-        self.__dict__.update(comment.__dict__)
-
-        for reply in comment_list:
-            reply.submission = self.submission
-        return self
+        pass
 
 
 class CommentModeration(ThingModerationMixin):
@@ -350,6 +298,4 @@ class CommentModeration(ThingModerationMixin):
             comment.mod.show()
 
         """
-        url = API_PATH["show_comment"]
-
-        self.thing._reddit.post(url, data={"id": self.thing.fullname})
+        pass

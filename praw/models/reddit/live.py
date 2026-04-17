@@ -68,8 +68,7 @@ class LiveContributorRelationship:
             thread.contributor.accept_invite()
 
         """
-        url = API_PATH["live_accept_invite"].format(id=self.thread.id)
-        self.thread._reddit.post(url)
+        pass
 
     def invite(
         self,
@@ -103,13 +102,7 @@ class LiveContributorRelationship:
             redditor.
 
         """
-        url = API_PATH["live_invite"].format(id=self.thread.id)
-        data = {
-            "name": str(redditor),
-            "type": "liveupdate_contributor_invite",
-            "permissions": self._handle_permissions(permissions),
-        }
-        self.thread._reddit.post(url, data=data)
+        pass
 
     def leave(self) -> None:
         """Abdicate the live thread contributor position (use with care).
@@ -122,8 +115,7 @@ class LiveContributorRelationship:
             thread.contributor.leave()
 
         """
-        url = API_PATH["live_leave"].format(id=self.thread.id)
-        self.thread._reddit.post(url)
+        pass
 
     def remove(self, redditor: str | models.Redditor) -> None:
         """Remove the redditor from the live thread contributors.
@@ -141,10 +133,7 @@ class LiveContributorRelationship:
             thread.contributor.remove("t2_1w72")  # with fullname
 
         """
-        fullname = redditor.fullname if isinstance(redditor, Redditor) else redditor
-        data = {"id": fullname}
-        url = API_PATH["live_remove_contrib"].format(id=self.thread.id)
-        self.thread._reddit.post(url, data=data)
+        pass
 
     def remove_invite(self, redditor: str | models.Redditor) -> None:
         """Remove the invite for redditor.
@@ -167,10 +156,7 @@ class LiveContributorRelationship:
             contributor of the live thread.
 
         """
-        fullname = redditor.fullname if isinstance(redditor, Redditor) else redditor
-        data = {"id": fullname}
-        url = API_PATH["live_remove_invite"].format(id=self.thread.id)
-        self.thread._reddit.post(url, data=data)
+        pass
 
     def update(
         self,
@@ -250,13 +236,7 @@ class LiveContributorRelationship:
             thread.contributor.update_invite("spez", permissions=[])
 
         """
-        url = API_PATH["live_update_perms"].format(id=self.thread.id)
-        data = {
-            "name": str(redditor),
-            "type": "liveupdate_contributor_invite",
-            "permissions": self._handle_permissions(permissions),
-        }
-        self.thread._reddit.post(url, data=data)
+        pass
 
 
 class LiveThread(RedditBase):
@@ -293,7 +273,7 @@ class LiveThread(RedditBase):
             thread.contrib.add("### update")
 
         """
-        return LiveThreadContribution(self)
+        pass
 
     @cachedproperty
     def contributor(self) -> models.reddit.live.LiveContributorRelationship:
@@ -311,7 +291,7 @@ class LiveThread(RedditBase):
                 print(contributor, contributor.permissions)
 
         """
-        return LiveContributorRelationship(self)
+        pass
 
     @cachedproperty
     def stream(self) -> models.reddit.live.LiveThreadStream:
@@ -336,7 +316,7 @@ class LiveThread(RedditBase):
                 print(live_update.author)
 
         """
-        return LiveThreadStream(self)
+        pass
 
     def __eq__(self, other: str | models.LiveThread) -> bool:
         """Return whether the other instance equals the current.
@@ -423,8 +403,7 @@ class LiveThread(RedditBase):
                 print(submission.title)
 
         """
-        url = API_PATH["live_discussions"].format(id=self.id)
-        return ListingGenerator(self._reddit, url, **generator_kwargs)
+        pass
 
     def report(self, type: str) -> None:  # noqa: A002
         """Report the thread violating the Reddit rules.
@@ -441,8 +420,7 @@ class LiveThread(RedditBase):
             thread.report("spam")
 
         """
-        url = API_PATH["live_report"].format(id=self.id)
-        self._reddit.post(url, data={"type": type})
+        pass
 
     def updates(self, **generator_kwargs: str | int | dict[str, str]) -> Iterator[models.LiveUpdate]:
         """Return a :class:`.ListingGenerator` yields :class:`.LiveUpdate` s.
@@ -466,10 +444,7 @@ class LiveThread(RedditBase):
                 print(submission.body)
 
         """
-        url = API_PATH["live_updates"].format(id=self.id)
-        for update in ListingGenerator(self._reddit, url, **generator_kwargs):
-            update._thread = self
-            yield update
+        pass
 
 
 class LiveThreadContribution:
@@ -634,7 +609,7 @@ class LiveThreadStream:
                 print(live_update.author)
 
         """
-        return stream_generator(self.live_thread.updates, **stream_options)
+        pass
 
 
 class LiveUpdateContribution:
@@ -670,9 +645,7 @@ class LiveUpdateContribution:
             update.contrib.remove()
 
         """
-        url = API_PATH["live_remove_update"].format(id=self.update.thread.id)
-        data = {"id": self.update.fullname}
-        self.update.thread._reddit.post(url, data=data)
+        pass
 
     def strike(self) -> None:
         """Strike a content of a live update.
@@ -692,9 +665,7 @@ class LiveUpdateContribution:
             raise :py:class:`AttributeError`. See :class:`.LiveUpdate` for details.
 
         """
-        url = API_PATH["live_strike"].format(id=self.update.thread.id)
-        data = {"id": self.update.fullname}
-        self.update.thread._reddit.post(url, data=data)
+        pass
 
 
 class LiveUpdate(FullnameMixin, RedditBase):
@@ -733,12 +704,12 @@ class LiveUpdate(FullnameMixin, RedditBase):
             update.contrib  # LiveUpdateContribution instance
 
         """
-        return LiveUpdateContribution(self)
+        pass
 
     @property
     def thread(self) -> LiveThread:
         """Return :class:`.LiveThread` object the update object belongs to."""
-        return self._thread
+        pass
 
     def __init__(
         self,
